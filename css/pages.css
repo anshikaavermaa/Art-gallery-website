@@ -198,6 +198,11 @@
   .playground-grid {
     grid-template-columns: 1fr;
   }
+  .artist-tile-meta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
 }
 
 /* Kitchen & Lounge Split Hero */
@@ -251,6 +256,9 @@
   .kitchen-copy-col,
   .kitchen-media-col {
     grid-column: 1 / -1;
+  }
+  .kitchen-media-box {
+    min-height: 260px;
   }
   .menu-grid {
     grid-template-columns: 1fr;
@@ -311,6 +319,8 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 14px 20px;
   padding: 28px var(--page-padding);
   border-top: 1px solid var(--border-hairline);
 }
@@ -321,5 +331,9 @@
   .detail-essay-left,
   .detail-essay-right {
     grid-column: 1 / -1;
+  }
+  .detail-pager {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }

@@ -93,8 +93,9 @@
 
     function getRadius() {
       var w = ring.offsetWidth || 440;
-      // Exact cylinder radius so adjacent curved slides breathe cleanly
-      return Math.max(460, Math.round((w / 2) / Math.tan(Math.PI / total)) + 160);
+      var base = Math.round((w / 2) / Math.tan(Math.PI / total));
+      var extra = global.innerWidth < 768 ? 48 : 160;
+      return Math.max(global.innerWidth < 768 ? 320 : 460, base + extra);
     }
 
     function layoutRing() {
