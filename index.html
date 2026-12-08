@@ -53,10 +53,18 @@
           </div>
         </header>
 
-        <!-- 3-Zone Responsive Showcase Grid -->
-        <div class="hero-showcase-grid">
-          <!-- Left Rail: Artists + Odometer -->
-          <div class="hero-left-rail">
+        <!-- Full-Width Horizontal 3D Interactive Cylinder Showcase -->
+        <div
+          id="cylinderViewport"
+          class="cylinder-viewport"
+          aria-label="Interactive exhibition showcase. Drag or use the Previous and Next controls to browse."
+        >
+          <div id="cylinderRing" class="cylinder-ring"></div>
+        </div>
+
+        <!-- Horizontal Two-Tier HUD Band Below the Wheel -->
+        <div class="hero-hud-band">
+          <div class="hero-hud-top">
             <div class="hud-artists-col">
               <span class="t-ui label-muted">Artists</span>
               <p id="hudArtists" class="t-ui blur-reveal" data-hud-blur>
@@ -64,9 +72,25 @@
               </p>
             </div>
 
-            <div class="hud-odometer-col" aria-live="polite">
-              <span class="t-ui label-muted">Index</span>
-              <div class="odometer-wrap">
+            <div class="hud-meta-col">
+              <div class="hud-meta-row">
+                <span id="hudStatus" class="t-ui label-muted blur-reveal" data-hud-blur>
+                  Current Exhibition
+                </span>
+                <span id="hudDates" class="t-ui blur-reveal" data-hud-blur>
+                  November 28, 2026 – January 2, 2027
+                </span>
+              </div>
+              <div class="hud-meta-row">
+                <span class="t-ui label-muted">Program</span>
+                <span id="hudVenue" class="t-ui blur-reveal" data-hud-blur>
+                  Duo Exhibition
+                </span>
+              </div>
+            </div>
+
+            <div class="hud-controls-cluster">
+              <div class="odometer-wrap" aria-live="polite">
                 <span class="odometer-digit-slot">
                   <span id="odoTens" class="odometer-digit-inner">
                     0<br />1<br />2<br />3<br />4<br />5<br />6<br />7<br />8<br />9
@@ -79,62 +103,7 @@
                 </span>
                 <span id="odoTotal" class="odometer-total">/ 14</span>
               </div>
-            </div>
-          </div>
 
-          <!-- Center 3D Interactive Cylinder Showcase -->
-          <div
-            id="cylinderViewport"
-            class="cylinder-viewport"
-            aria-label="Interactive exhibition showcase. Drag or use the Previous and Next controls to browse."
-          >
-            <div id="cylinderRing" class="cylinder-ring"></div>
-          </div>
-
-          <!-- Right Rail: Meta + Active Monograph + Controls -->
-          <div class="hero-right-rail">
-            <div class="hud-meta-col">
-              <div class="hud-meta-row">
-                <span id="hudStatus" class="t-ui label-muted hud-meta-label blur-reveal" data-hud-blur>
-                  Current Exhibition
-                </span>
-                <span id="hudDates" class="t-ui blur-reveal" data-hud-blur>
-                  November 28, 2026 – January 2, 2027
-                </span>
-              </div>
-              <div class="hud-meta-row">
-                <span class="t-ui label-muted hud-meta-label">Program</span>
-                <span id="hudVenue" class="t-ui blur-reveal" data-hud-blur>
-                  Duo Exhibition
-                </span>
-              </div>
-            </div>
-
-            <div class="hud-desc-col">
-              <h1 id="hudTitle" class="hud-title-active blur-reveal" data-hud-blur>
-                (Not) In Plain Sight
-              </h1>
-              <p id="hudSummary" class="t-ui hud-summary blur-reveal" data-hud-blur>
-                A two-person exhibition examining perception, peripheral architecture, and the fragile threshold between what is deliberately revealed and what quietly persists out of frame.
-              </p>
-              <div class="hud-actions-row">
-                <div id="hudSwatches" class="palette-triad" aria-label="Exhibition color palette">
-                  <span class="palette-swatch" style="background-color:#1e2328"></span>
-                  <span class="palette-swatch" style="background-color:#d9d4c7"></span>
-                  <span class="palette-swatch" style="background-color:#c44d34"></span>
-                </div>
-                <a
-                  id="hudViewLink"
-                  href="./pages/exhibition-detail.html?slug=not-in-plain-sight"
-                  class="t-ui link-underline"
-                >
-                  Explore Exhibition →
-                </a>
-              </div>
-            </div>
-
-            <div class="hud-controls-row">
-              <span class="t-ui label-muted">Drag or use arrow keys</span>
               <div class="hud-controls-btns">
                 <button
                   id="wheelPrev"
@@ -153,6 +122,32 @@
                   →
                 </button>
               </div>
+            </div>
+          </div>
+
+          <div class="hero-hud-bottom">
+            <div class="hud-desc-col">
+              <h1 id="hudTitle" class="hud-title-active blur-reveal" data-hud-blur>
+                (Not) In Plain Sight
+              </h1>
+              <p id="hudSummary" class="t-ui hud-summary blur-reveal" data-hud-blur>
+                A two-person exhibition examining perception, peripheral architecture, and the fragile threshold between what is deliberately revealed and what quietly persists out of frame.
+              </p>
+            </div>
+
+            <div class="hud-actions-row">
+              <div id="hudSwatches" class="palette-triad" aria-label="Exhibition color palette">
+                <span class="palette-swatch" style="background-color:#1e2328"></span>
+                <span class="palette-swatch" style="background-color:#d9d4c7"></span>
+                <span class="palette-swatch" style="background-color:#c44d34"></span>
+              </div>
+              <a
+                id="hudViewLink"
+                href="./pages/exhibition-detail.html?slug=not-in-plain-sight"
+                class="t-ui link-underline"
+              >
+                Explore Exhibition →
+              </a>
             </div>
           </div>
         </div>

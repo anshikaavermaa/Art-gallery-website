@@ -94,8 +94,8 @@
     function getRadius() {
       var w = ring.offsetWidth || 380;
       var base = Math.round((w / 2) / Math.tan(Math.PI / total));
-      var extra = global.innerWidth < 768 ? 36 : (global.innerWidth < 1280 ? 96 : 140);
-      return Math.max(global.innerWidth < 768 ? 300 : 440, base + extra);
+      var extra = global.innerWidth < 768 ? 42 : 165;
+      return Math.max(global.innerWidth < 768 ? 310 : 520, base + extra);
     }
 
     function layoutRing() {
@@ -104,7 +104,7 @@
         var theta = idx * stepAngle;
         slide.style.transform = "rotateY(" + theta + "deg) translateZ(" + radius + "px)";
       });
-      ring.style.transform = "translateZ(" + (-radius * 0.90) + "px) rotateY(" + currentAngle + "deg)";
+      ring.style.transform = "translateZ(" + (-radius * 0.88) + "px) rotateY(" + currentAngle + "deg)";
     }
 
     function updateOdometer(numStr) {
@@ -155,7 +155,7 @@
 
     function updateSlideDepth() {
       var radius = getRadius();
-      ring.style.transform = "translateZ(" + (-radius * 0.90) + "px) rotateY(" + currentAngle + "deg)";
+      ring.style.transform = "translateZ(" + (-radius * 0.88) + "px) rotateY(" + currentAngle + "deg)";
 
       var rawIdx = Math.round(-currentAngle / stepAngle);
       var normalized = mod(rawIdx, total);
