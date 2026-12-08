@@ -1,0 +1,6 @@
+{
+  "name": "Vida Heydari Contemporary — VHC Art Gallery",
+  "description": "International contemporary art gallery and European dining lounge in Koregaon Park, Pune, India.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

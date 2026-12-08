@@ -1,0 +1,90 @@
+/* ==========================================================================
+   VHC Art Gallery — Design Tokens
+   Blueprint derived from huyml.co design system & adapted for Vida Heydari Contemporary
+   ========================================================================== */
+
+:root {
+  /* Color Palette (60-30-10 Distribution) */
+  --bg-canvas: #ececec;
+  --bg-canvas-alt: #ededed;
+  --bg-surface: #e4e3df;
+  --bg-dark: #181818;
+  --bg-black: #000000;
+
+  --ink-primary: #181818;
+  --ink-black: #000000;
+  --ink-muted: rgba(24, 24, 24, 0.56);
+  --ink-subtle: rgba(24, 24, 24, 0.36);
+
+  /* Difference-blend overlay tokens */
+  --diff-primary: #ffffff;
+  --diff-muted: rgba(255, 255, 255, 0.52);
+
+  /* Editorial Accent (10% Accent Budget) */
+  --accent-vermilion: #ff4949;
+  --accent-vermilion-hover: #e03535;
+  --accent-ink-link: #0099ff;
+
+  /* Borders & Hairlines */
+  --border-hairline: rgba(24, 24, 24, 0.12);
+  --border-strong: rgba(24, 24, 24, 0.28);
+
+  /* Typography Families (2+1 Rule: Display Serif + Neo-Grotesk + Mono Outlier) */
+  --font-display: "Bodoni Moda", "Cormorant Garamond", Georgia, serif;
+  --font-serif-editorial: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Responsive Micro-UI Font Size (mirrors huyml.co --bt-grotesk-responsive-font-size) */
+  --ui-font-size: 12px;
+
+  /* Type Scale */
+  --display-xl: clamp(44px, 5.6vw, 84px);
+  --display-lg: clamp(32px, 3.8vw, 60px);
+  --display-md: clamp(23px, 2.4vw, 38px);
+  --body-size: 15px;
+  --body-leading: 1.58;
+
+  /* Spacing & Grid */
+  --grid-columns: 16;
+  --grid-gutter-x: 28px;
+  --grid-gutter-y: 10px;
+  --page-padding: 20px;
+
+  /* Radii */
+  --radius-card: 8px;
+  --radius-swatch: 0px;
+  --radius-sm: 4px;
+
+  /* Motion & Easing Curves */
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 180ms;
+  --duration-reveal: 420ms;
+  --duration-blur: 240ms;
+}
+
+@media (min-width: 800px) and (max-width: 1919.98px) {
+  :root {
+    --ui-font-size: 11px;
+  }
+}
+
+@media (min-width: 1920px) {
+  :root {
+    --ui-font-size: 12px;
+  }
+}
+
+@media (min-width: 2360px) {
+  :root {
+    --ui-font-size: 14px;
+  }
+}
+
+@media (max-width: 1099.98px) {
+  :root {
+    --grid-gutter-x: 16px;
+    --page-padding: 16px;
+  }
+}

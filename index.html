@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vida Heydari Contemporary — VHC Art Gallery, Pune</title>
+    <meta
+      name="description"
+      content="Vida Heydari Contemporary (VHC) is an international contemporary art gallery and European dining lounge located in Koregaon Park, Pune, India."
+    />
+    <meta property="og:title" content="Vida Heydari Contemporary — VHC Art Gallery" />
+    <meta
+      property="og:description"
+      content="International contemporary art gallery shaped by a recurring inquiry: what becomes visible, and what remains hidden?"
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/tokens.css" />
+    <link rel="stylesheet" href="./css/base.css" />
+    <link rel="stylesheet" href="./css/components.css" />
+  </head>
+  <body>
+    <div id="pageVeil" class="page-veil" aria-hidden="true"></div>
+
+    <!-- =====================================================================
+         HERO STAGE: 100dvh 3D Cylindrical Exhibition Wheel + 16-Col HUD
+         ===================================================================== -->
+    <main>
+      <section class="hero-stage" aria-label="Featured Exhibitions Wheel">
+        <div class="hero-fade-top" aria-hidden="true"></div>
+        <div class="hero-fade-bottom" aria-hidden="true"></div>
+
+        <!-- Minimal Top Wordmark Bar -->
+        <header class="hero-top-brand blend-diff">
+          <a href="./index.html" class="brand-wordmark" aria-label="Vida Heydari Contemporary Home">
+            <img
+              src="./assets/images/vhc-logo.jpg"
+              alt="VHC Logo"
+              class="brand-logo-img"
+              referrerpolicy="no-referrer"
+            />
+            <span>VHC Art Gallery</span>
+          </a>
+          <span class="t-ui label-muted">Koregaon Park · Pune</span>
+        </header>
+
+        <!-- 3D Interactive Cylinder Showcase -->
+        <div
+          id="cylinderViewport"
+          class="cylinder-viewport"
+          aria-label="Drag or use arrow keys to rotate through VHC exhibitions"
+        >
+          <div id="cylinderRing" class="cylinder-ring"></div>
+        </div>
+
+        <!-- Middle 16-Column HUD Overlay (mix-blend-mode: difference) -->
+        <div class="hero-mid-hud grid-16 blend-diff">
+          <div class="hud-artists-col">
+            <span class="t-ui label-muted">Artists</span>
+            <p id="hudArtists" class="t-ui blur-reveal" data-hud-blur>
+              Prajith Elampilal &amp; Ramansh Bhargava
+            </p>
+          </div>
+
+          <div class="hud-meta-col">
+            <div class="hud-meta-row">
+              <span id="hudStatus" class="t-ui label-muted blur-reveal" data-hud-blur>
+                Current Exhibition
+              </span>
+              <span id="hudDates" class="t-ui blur-reveal" data-hud-blur>
+                November 28, 2026 – January 2, 2027
+              </span>
+            </div>
+            <div class="hud-meta-row">
+              <span class="t-ui label-muted">Program</span>
+              <span id="hudVenue" class="t-ui blur-reveal" data-hud-blur>
+                Duo Exhibition
+              </span>
+            </div>
+          </div>
+
+          <div class="hud-scroll-col">
+            <a href="#selected-exhibitions" class="t-ui label-muted link-underline">
+              Scroll ↓
+            </a>
+          </div>
+        </div>
+
+        <!-- Bottom 16-Column HUD Overlay (Odometer + Active Monograph Summary) -->
+        <div class="hero-bottom-hud grid-16 blend-diff">
+          <div class="hud-odometer-col" aria-live="polite">
+            <div class="odometer-wrap">
+              <span class="odometer-digit-slot">
+                <span id="odoTens" class="odometer-digit-inner">
+                  0<br />1<br />2<br />3<br />4<br />5<br />6<br />7<br />8<br />9
+                </span>
+              </span>
+              <span class="odometer-digit-slot">
+                <span id="odoOnes" class="odometer-digit-inner">
+                  0<br />1<br />2<br />3<br />4<br />5<br />6<br />7<br />8<br />9
+                </span>
+              </span>
+              <span id="odoTotal" class="odometer-total">/ 14</span>
+            </div>
+          </div>
+
+          <div class="hud-desc-col">
+            <h1 id="hudTitle" class="hud-title-active blur-reveal" data-hud-blur>
+              (Not) In Plain Sight
+            </h1>
+            <p id="hudSummary" class="t-ui hud-summary blur-reveal" data-hud-blur>
+              A two-person exhibition examining perception, peripheral architecture, and the fragile threshold between what is deliberately revealed and what quietly persists out of frame.
+            </p>
+            <div class="hud-actions-row">
+              <div id="hudSwatches" class="palette-triad" aria-label="Exhibition color palette">
+                <span class="palette-swatch" style="background-color:#1e2328"></span>
+                <span class="palette-swatch" style="background-color:#d9d4c7"></span>
+                <span class="palette-swatch" style="background-color:#c44d34"></span>
+              </div>
+              <a
+                id="hudViewLink"
+                href="./pages/exhibition-detail.html?slug=not-in-plain-sight"
+                class="t-ui link-underline"
+              >
+                Explore Exhibition →
+              </a>
+            </div>
+          </div>
+
+          <div class="hud-controls-col">
+            <button
+              id="wheelPrev"
+              type="button"
+              class="wheel-step-btn"
+              aria-label="Previous exhibition"
+            >
+              ←
+            </button>
+            <button
+              id="wheelNext"
+              type="button"
+              class="wheel-step-btn"
+              aria-label="Next exhibition"
+            >
+              →
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           SELECTED EXHIBITIONS ARCHIVE STACK
+           =================================================================== -->
+      <section id="selected-exhibitions" class="archive-section">
+        <div class="grid-16 archive-header" data-reveal>
+          <div class="archive-kicker">
+            <span class="t-ui t-ui-muted">01. Curated Archive</span>
+          </div>
+          <div class="archive-heading-wrap">
+            <h2 class="t-display-lg">Selected Exhibitions</h2>
+          </div>
+          <div class="archive-filter-col" role="group" aria-label="Filter exhibitions">
+            <button type="button" class="filter-tab is-active" data-ex-filter="all">All</button>
+            <button type="button" class="filter-tab" data-ex-filter="solo">Solo</button>
+            <button type="button" class="filter-tab" data-ex-filter="group">Group</button>
+            <button type="button" class="filter-tab" data-ex-filter="painting">Painting &amp; Duo</button>
+            <button type="button" class="filter-tab" data-ex-filter="sculpture">Sculpture</button>
+          </div>
+        </div>
+
+        <div id="homeExhibitionsStack" class="exhibition-stack" data-reveal></div>
+
+        <div class="grid-16" style="padding-top: 40px;">
+          <div style="grid-column: 1 / -1; display: flex; justify-content: flex-end;">
+            <a href="./pages/exhibitions.html" class="cta-solid">
+              View All 14 Exhibitions →
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           CURATORIAL INQUIRY & VHC KITCHEN EXTENSION
+           =================================================================== -->
+      <section class="editorial-band" data-reveal>
+        <div class="grid-16">
+          <div class="band-left">
+            <span class="t-ui t-ui-muted">02. Curatorial Position</span>
+            <h2 class="t-display-md" style="margin-top: 12px;">
+              Vida Heydari Contemporary
+            </h2>
+          </div>
+          <div class="band-right">
+            <p class="manifesto-quote">
+              “Vida Heydari Contemporary is a contemporary art gallery shaped by a recurring inquiry: what becomes visible, and what remains hidden?”
+            </p>
+            <div class="manifesto-grid">
+              <div>
+                <h3 class="t-ui" style="margin-bottom: 8px;">Cross-Cultural Dialogue</h3>
+                <p class="t-body">
+                  Founded in December 2020 in Koregaon Park, Pune by Iranian-Canadian curator Vida Heydari, VHC places Indian, Iranian, Chinese, and European practices in sustained conversation—supporting emerging voices alongside museum-established artists.
+                </p>
+              </div>
+              <div>
+                <h3 class="t-ui" style="margin-bottom: 8px;">VHC Kitchen &amp; Alfresco Lounge</h3>
+                <p class="t-body">
+                  Conceived so dialogue around art continues beyond the white cube, VHC pairs its exhibition rooms with a refined European dining room and lush outdoor garden where culinary craft mirrors curatorial precision.
+                </p>
+              </div>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 16px;">
+              <a href="./pages/about.html" class="cta-solid">About the Gallery →</a>
+              <a
+                href="./pages/kitchen.html"
+                class="filter-tab"
+                style="padding: 12px 20px;"
+              >
+                Explore VHC Kitchen →
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Clean Footer Above Persistent Dock -->
+      <footer class="site-footer" data-reveal>
+        <div class="grid-16">
+          <div class="footer-col-1">
+            <p class="t-ui">Vida Heydari Contemporary</p>
+            <p class="t-ui t-ui-muted" style="margin-top: 6px;">
+              Marvel Alaina, Lane 8, Koregaon Park, Pune 411001, India
+            </p>
+          </div>
+          <div class="footer-col-2">
+            <p class="t-ui">Gallery Hours</p>
+            <p class="t-ui t-ui-muted" style="margin-top: 6px;">
+              Monday – Saturday, 10:00 AM – 6:30 PM
+            </p>
+          </div>
+          <div class="footer-col-3">
+            <p class="t-ui">Inquiries &amp; Social</p>
+            <p class="t-ui t-ui-muted" style="margin-top: 6px;">
+              <a href="mailto:info@vhc.art" class="link-underline">info@vhc.art</a> ·
+              <a
+                href="https://www.instagram.com/vhc.art"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="link-underline"
+              >
+                @vhc.art
+              </a>
+              ·
+              <a
+                href="https://www.instagram.com/vhc.kitchen"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="link-underline"
+              >
+                @vhc.kitchen
+              </a>
+            </p>
+          </div>
+          <div class="footer-col-4">
+            <p class="t-ui t-ui-muted">&copy; 2026 Vida Heydari Contemporary</p>
+          </div>
+        </div>
+      </footer>
+    </main>
+
+    <!-- =====================================================================
+         PERSISTENT FIXED BOTTOM DOCK (mix-blend-mode: difference)
+         ===================================================================== -->
+    <nav class="bottom-dock blend-diff" aria-label="Primary Navigation">
+      <div class="dock-brand">
+        <span class="t-ui">Vida Heydari Contemporary</span>
+        <span class="t-ui label-muted">Koregaon Park, Pune</span>
+      </div>
+
+      <div class="dock-nav">
+        <span class="dock-nav-arrow" aria-hidden="true">→</span>
+        <div class="dock-nav-links">
+          <a href="./pages/exhibitions.html" class="link-underline">Exhibitions</a>
+          <a href="./pages/artists.html" class="link-underline">Artists</a>
+          <a href="./pages/about.html" class="link-underline">About</a>
+          <a href="./pages/kitchen.html" class="link-underline">Kitchen</a>
+          <button type="button" class="link-underline" data-open-contact>Contact</button>
+        </div>
+      </div>
+
+      <div class="dock-audio">
+        <button
+          type="button"
+          class="audio-toggle-btn link-underline"
+          data-audio-toggle
+          aria-pressed="false"
+        >
+          <span>Audio</span>
+          <span data-audio-state>Off</span>
+        </button>
+      </div>
+
+      <div class="dock-clock">
+        <span class="t-ui label-muted">Gallery Time</span>
+        <span class="t-ui t-mono" data-pune-clock>PUNE, 12:00</span>
+      </div>
+
+      <div class="dock-inquiry">
+        <span class="t-ui label-muted">For inquiries</span>
+        <button type="button" class="t-ui link-underline" data-open-contact>
+          info@vhc.art
+        </button>
+      </div>
+
+      <button
+        type="button"
+        class="dock-mobile-trigger"
+        data-open-mobile-menu
+        aria-label="Open menu"
+      >
+        Menu
+      </button>
+    </nav>
+
+    <!-- =====================================================================
+         MOBILE MENU OVERLAY
+         ===================================================================== -->
+    <div id="mobileMenuOverlay" class="mobile-menu-overlay" aria-hidden="true">
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <span class="brand-wordmark">VHC Art Gallery</span>
+        <button type="button" class="drawer-close-btn" data-close-mobile-menu>
+          Close ✕
+        </button>
+      </div>
+      <div class="mobile-nav-list">
+        <a href="./index.html">Home</a>
+        <a href="./pages/exhibitions.html">Exhibitions</a>
+        <a href="./pages/artists.html">Artists</a>
+        <a href="./pages/about.html">About</a>
+        <a href="./pages/kitchen.html">Kitchen</a>
+        <button type="button" data-open-contact>Contact</button>
+      </div>
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <button type="button" class="audio-toggle-btn" data-audio-toggle aria-pressed="false">
+          <span>Audio:</span> <span data-audio-state>Off</span>
+        </button>
+        <span class="t-ui t-mono" data-pune-clock>PUNE, 12:00</span>
+      </div>
+    </div>
+
+    <!-- =====================================================================
+         FULL-SCREEN CONTACT / INQUIRY DRAWER (#ececec)
+         ===================================================================== -->
+    <aside
+      id="contactDrawer"
+      class="contact-drawer"
+      aria-hidden="true"
+      aria-label="Gallery Contact and Visit Information"
+    >
+      <div class="drawer-topbar">
+        <span class="brand-wordmark">Vida Heydari Contemporary</span>
+        <button type="button" class="drawer-close-btn" data-close-contact>
+          Close ✕
+        </button>
+      </div>
+
+      <div class="drawer-body">
+        <div class="drawer-headline-col">
+          <span class="t-ui t-ui-muted">Visit &amp; Acquisitions</span>
+          <h2 class="t-display-xl">Come Say Hi</h2>
+          <p class="t-body">
+            Private viewing appointments, exhibition catalogs, collector acquisitions, and curatorial inquiries at our Koregaon Park gallery in Pune.
+          </p>
+          <div style="margin-top: 8px;">
+            <span class="t-ui t-ui-muted">Address</span>
+            <p class="t-body" style="margin-top: 4px;">
+              Marvel Alaina, Lane 8, Koregaon Park, Pune, Maharashtra 411001, India
+            </p>
+          </div>
+        </div>
+
+        <div class="drawer-links-col">
+          <div class="drawer-block">
+            <span class="t-ui t-ui-muted">Drop us a line (Click to copy)</span>
+            <button type="button" class="copy-trigger" data-copy-value="info@vhc.art">
+              <span>info@vhc.art</span>
+              <span class="copy-feedback">Copied</span>
+            </button>
+          </div>
+
+          <div class="drawer-block">
+            <span class="t-ui t-ui-muted">Gallery Desk (Click to copy)</span>
+            <button type="button" class="copy-trigger" data-copy-value="+918530860888">
+              <span>(+91) 853 086 0888</span>
+              <span class="copy-feedback">Copied</span>
+            </button>
+          </div>
+
+          <div class="drawer-block">
+            <span class="t-ui t-ui-muted">Exhibition Hours</span>
+            <p class="t-display-md" style="font-size: 22px;">Mon – Sat, 10:00 – 18:30</p>
+          </div>
+
+          <div class="drawer-block">
+            <span class="t-ui t-ui-muted">Gallery &amp; Kitchen Social</span>
+            <div style="display: flex; flex-direction: column; gap: 6px;">
+              <a
+                href="https://www.instagram.com/vhc.art"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="t-display-md link-underline"
+                style="font-size: 22px; width: fit-content;"
+              >
+                Instagram @vhc.art ↗
+              </a>
+              <a
+                href="https://www.instagram.com/vhc.kitchen"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="t-display-md link-underline"
+                style="font-size: 22px; width: fit-content;"
+              >
+                VHC Kitchen @vhc.kitchen ↗
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="drawer-footer">
+        <span>Founded December 2020 · Curated by Vida Heydari</span>
+        <span data-pune-clock>PUNE, 12:00</span>
+        <span>&copy; 2026 Vida Heydari Contemporary</span>
+      </div>
+    </aside>
+
+    <script src="./js/data.js"></script>
+    <script src="./js/audio.js"></script>
+    <script src="./js/cylinder.js"></script>
+    <script src="./js/main.js"></script>
+  </body>
+</html>

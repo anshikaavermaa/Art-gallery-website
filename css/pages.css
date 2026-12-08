@@ -1,0 +1,325 @@
+/* ==========================================================================
+   VHC Art Gallery — Inner Page Layouts
+   - Top Subpage Header
+   - About Page (huyml.co/about editorial layout)
+   - Artists / Playground Kinetic Grid (huyml.co/playground layout)
+   - Exhibitions Full Index
+   - Kitchen & Lounge Showcase
+   - Exhibition Monograph Detail View
+   ========================================================================== */
+
+.subpage-header {
+  padding: 24px var(--page-padding) 20px;
+  border-bottom: 1px solid var(--border-hairline);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.subpage-nav {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.subpage-nav a,
+.subpage-nav button {
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+@media (max-width: 899.98px) {
+  .subpage-nav {
+    display: none;
+  }
+}
+
+/* About Page Monumental Hero (huyml.co/about inspired) */
+.about-hero {
+  padding: 64px 0 72px;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.about-statement-col {
+  grid-column: 1 / span 11;
+}
+
+.about-aside-col {
+  grid-column: 13 / span 4;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.about-numeral-callout {
+  font-family: var(--font-display);
+  font-size: clamp(72px, 10vw, 156px);
+  line-height: 0.9;
+  color: var(--ink-primary);
+}
+
+.about-notes-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+.about-two-col {
+  padding: 72px 0;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.about-col-label {
+  grid-column: 1 / span 4;
+}
+
+.about-col-content {
+  grid-column: 6 / span 10;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Tabular Honors / Fairs List (huyml.co/about Awards & Talks) */
+.tabular-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.tabular-row {
+  display: grid;
+  grid-template-columns: 2fr 1.2fr auto;
+  gap: 16px;
+  padding: 14px 0;
+  border-top: 1px solid var(--border-hairline);
+  align-items: center;
+  font-size: 14px;
+}
+
+.tabular-row:last-child {
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+@media (max-width: 1099.98px) {
+  .about-statement-col,
+  .about-aside-col,
+  .about-col-label,
+  .about-col-content {
+    grid-column: 1 / -1;
+  }
+  .tabular-row {
+    grid-template-columns: 1fr auto;
+  }
+  .tabular-row .tabular-mid {
+    display: none;
+  }
+}
+
+/* Artists / Visual Playground Bento Grid (huyml.co/playground inspired) */
+.playground-intro {
+  padding: 56px 0 40px;
+}
+
+.playground-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 24px;
+  padding: 0 var(--page-padding) 80px;
+}
+
+.artist-tile {
+  grid-column: span 4;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  cursor: pointer;
+}
+
+.artist-tile.is-featured {
+  grid-column: span 6;
+}
+
+.artist-tile-media {
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  background-color: var(--bg-surface);
+}
+
+.artist-tile-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 520ms var(--ease-expo);
+}
+
+.artist-tile:hover .artist-tile-media img {
+  transform: scale(1.04);
+}
+
+.artist-tile-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.artist-tile-name {
+  font-family: var(--font-display);
+  font-size: 22px;
+  text-transform: uppercase;
+  transition: color 180ms ease;
+}
+
+.artist-tile:hover .artist-tile-name {
+  color: var(--accent-vermilion);
+}
+
+@media (max-width: 1099.98px) {
+  .playground-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .artist-tile,
+  .artist-tile.is-featured {
+    grid-column: span 1;
+  }
+}
+
+@media (max-width: 639.98px) {
+  .playground-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Kitchen & Lounge Split Hero */
+.kitchen-split {
+  padding: 56px 0 72px;
+  align-items: stretch;
+}
+
+.kitchen-copy-col {
+  grid-column: 1 / span 7;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 28px;
+}
+
+.kitchen-media-col {
+  grid-column: 9 / span 8;
+}
+
+.kitchen-media-box {
+  height: 100%;
+  min-height: 420px;
+  border-radius: var(--radius-card);
+  overflow: hidden;
+}
+
+.kitchen-media-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  padding: 48px var(--page-padding) 80px;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.menu-card {
+  padding-top: 18px;
+  border-top: 1px solid var(--border-strong);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+@media (max-width: 1099.98px) {
+  .kitchen-copy-col,
+  .kitchen-media-col {
+    grid-column: 1 / -1;
+  }
+  .menu-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Exhibition Detail Monograph Page */
+.detail-hero {
+  padding: 56px 0 40px;
+}
+
+.detail-title-col {
+  grid-column: 1 / span 10;
+}
+
+.detail-meta-col {
+  grid-column: 12 / span 5;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.detail-banner {
+  padding: 0 var(--page-padding) 56px;
+}
+
+.detail-banner-frame {
+  width: 100%;
+  max-height: 74vh;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-card);
+  overflow: hidden;
+}
+
+.detail-banner-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.detail-essay {
+  padding: 48px 0 80px;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.detail-essay-left {
+  grid-column: 1 / span 4;
+}
+
+.detail-essay-right {
+  grid-column: 6 / span 9;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.detail-pager {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 28px var(--page-padding);
+  border-top: 1px solid var(--border-hairline);
+}
+
+@media (max-width: 1099.98px) {
+  .detail-title-col,
+  .detail-meta-col,
+  .detail-essay-left,
+  .detail-essay-right {
+    grid-column: 1 / -1;
+  }
+}

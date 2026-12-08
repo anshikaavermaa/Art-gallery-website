@@ -1,0 +1,384 @@
+/**
+ * VHC Art Gallery — Main Vanilla JS Runtime
+ * Handles: Page veil, Live Pune IST clock, Contact Drawer, Copy-to-Clipboard,
+ * Mobile Navigation, Selected Exhibitions Stack, Artists Grid, Kitchen & Exhibition Detail views.
+ */
+(function (global) {
+  "use strict";
+
+  function getPrefix() {
+    return global.VHC_PATH_PREFIX || "";
+  }
+
+  function assetUrl(relPath) {
+    return getPrefix() + relPath;
+  }
+
+  /* 1. Page Load Veil */
+  function initPageVeil() {
+    var veil = document.getElementById("pageVeil");
+    if (!veil) return;
+    requestAnimationFrame(function () {
+      setTimeout(function () {
+        veil.classList.add("is-cleared");
+      }, 80);
+    });
+  }
+
+  /* 2. Live Pune, India Time Clock (IST Asia/Kolkata) */
+  function initPuneClock() {
+    var clockEls = document.querySelectorAll("[data-pune-clock]");
+    if (!clockEls.length) return;
+    function updateClock() {
+      try {
+        var now = new Date();
+        var fmt = new Intl.DateTimeFormat("en-IN", {
+          timeZone: "Asia/Kolkata",
+          hour: "2-digit",
+          minute: "2-digit",
+          hour12: false
+        }).format(now);
+        clockEls.forEach(function (el) {
+          el.textContent = "PUNE, " + fmt;
+        });
+      } catch (e) {
+        clockEls.forEach(function (el) {
+          el.textContent = "PUNE, IST";
+        });
+      }
+    }
+    updateClock();
+    setInterval(updateClock, 30000);
+  }
+
+  /* 3. Contact Drawer + Click-to-Copy */
+  function initContactDrawer() {
+    var drawer = document.getElementById("contactDrawer");
+    if (!drawer) return;
+
+    var openBtns = document.querySelectorAll("[data-open-contact]");
+    var closeBtns = drawer.querySelectorAll("[data-close-contact]");
+
+    function openDrawer() {
+      drawer.classList.add("is-open");
+      drawer.setAttribute("aria-hidden", "false");
+      document.body.classList.add("drawer-open");
+    }
+
+    function closeDrawer() {
+      drawer.classList.remove("is-open");
+      drawer.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("drawer-open");
+    }
+
+    openBtns.forEach(function (b) {
+      b.addEventListener("click", function (e) {
+        e.preventDefault();
+        closeMobileMenu();
+        openDrawer();
+      });
+    });
+
+    closeBtns.forEach(function (b) {
+      b.addEventListener("click", closeDrawer);
+    });
+
+    global.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") {
+        closeDrawer();
+        closeMobileMenu();
+        closeLightbox();
+      }
+    });
+
+    // Click-to-copy email / phone
+    var copyBtns = document.querySelectorAll("[data-copy-value]");
+    copyBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var val = btn.getAttribute("data-copy-value");
+        var feedback = btn.querySelector(".copy-feedback") || btn.parentElement.querySelector(".copy-feedback");
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(val).catch(function () {});
+        }
+        if (feedback) {
+          feedback.classList.add("is-shown");
+          setTimeout(function () {
+            feedback.classList.remove("is-shown");
+          }, 1800);
+        }
+      });
+    });
+  }
+
+  /* 4. Mobile Menu Overlay */
+  function closeMobileMenu() {
+    var overlay = document.getElementById("mobileMenuOverlay");
+    if (!overlay) return;
+    overlay.classList.remove("is-open");
+    overlay.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("drawer-open");
+  }
+
+  function initMobileMenu() {
+    var overlay = document.getElementById("mobileMenuOverlay");
+    if (!overlay) return;
+    var openBtn = document.querySelector("[data-open-mobile-menu]");
+    var closeBtn = overlay.querySelector("[data-close-mobile-menu]");
+
+    if (openBtn) {
+      openBtn.addEventListener("click", function () {
+        overlay.classList.add("is-open");
+        overlay.setAttribute("aria-hidden", "false");
+        document.body.classList.add("drawer-open");
+      });
+    }
+    if (closeBtn) {
+      closeBtn.addEventListener("click", closeMobileMenu);
+    }
+  }
+
+  /* 5. Scroll Reveal Observer */
+  function initScrollReveal() {
+    var els = document.querySelectorAll("[data-reveal]");
+    if (!els.length) return;
+    if (!("IntersectionObserver" in global)) {
+      els.forEach(function (el) { el.classList.add("is-visible"); });
+      return;
+    }
+    var io = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            io.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08, rootMargin: "0px 0px -30px 0px" }
+    );
+    els.forEach(function (el) { io.observe(el); });
+  }
+
+  /* 6. Render Exhibition Archive Stack (Home & Exhibitions page) */
+  function renderExhibitionStack(containerId, limit) {
+    var container = document.getElementById(containerId);
+    if (!container || !global.VHC_DATA) return;
+
+    var list = global.VHC_DATA.exhibitions;
+    if (limit && limit > 0) {
+      list = list.slice(0, limit);
+    }
+
+    function draw(filter) {
+      var filtered = filter && filter !== "all"
+        ? list.filter(function (ex) { return ex.filterGroup === filter; })
+        : list;
+
+      container.innerHTML = "";
+      filtered.forEach(function (ex) {
+        var row = document.createElement("a");
+        row.className = "exhibition-row";
+        row.href = getPrefix() + "pages/exhibition-detail.html?slug=" + encodeURIComponent(ex.slug);
+
+        var swatchesHtml = ex.colors
+          .map(function (c) {
+            return '<span class="palette-swatch" style="background-color:' + c + '" title="' + c + '"></span>';
+          })
+          .join("");
+
+        row.innerHTML =
+          '<div class="ex-col-index t-mono t-ui">' + ex.index + "</div>" +
+          '<div class="ex-col-title">' +
+            '<h3 class="ex-title-display">' + ex.title + "</h3>" +
+            '<div class="ex-meta-inline">' +
+              "<span>" + ex.artists + "</span>" +
+              '<span aria-hidden="true">·</span>' +
+              "<span>" + ex.dates + "</span>" +
+            "</div>" +
+          "</div>" +
+          '<div class="ex-col-thumb">' +
+            '<div class="ex-thumb-box media-frame">' +
+              '<img src="' + assetUrl(ex.image) + '" alt="' + ex.title + ' at VHC Pune" loading="lazy" referrerpolicy="no-referrer" />' +
+              '<div class="media-fallback"><span class="t-ui">' + ex.title + "</span></div>" +
+            "</div>" +
+          "</div>" +
+          '<div class="ex-col-details">' +
+            '<span class="t-ui t-ui-muted">' + ex.category + " · " + ex.status + "</span>" +
+            '<p class="t-body" style="font-size:13.5px; color: var(--ink-muted);">' + ex.summary + "</p>" +
+          "</div>" +
+          '<div class="ex-col-swatches">' +
+            '<div class="palette-triad">' + swatchesHtml + "</div>" +
+            '<span class="t-ui link-underline">View Exhibition →</span>' +
+          "</div>";
+
+        var img = row.querySelector("img");
+        if (img) {
+          img.addEventListener("error", function () {
+            img.parentElement.classList.add("is-broken");
+          });
+        }
+        container.appendChild(row);
+      });
+    }
+
+    draw("all");
+
+    var filterBtns = document.querySelectorAll("[data-ex-filter]");
+    filterBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        filterBtns.forEach(function (b) { b.classList.remove("is-active"); });
+        btn.classList.add("is-active");
+        draw(btn.getAttribute("data-ex-filter"));
+      });
+    });
+  }
+
+  /* 7. Artists Playground Grid & Lightbox Modal */
+  function closeLightbox() {
+    var modal = document.getElementById("lightboxModal");
+    if (!modal) return;
+    modal.classList.remove("is-open");
+    modal.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("drawer-open");
+  }
+
+  function initArtistsGrid() {
+    var grid = document.getElementById("artistsGrid");
+    var modal = document.getElementById("lightboxModal");
+    if (!grid || !global.VHC_DATA) return;
+
+    var artists = global.VHC_DATA.artists;
+    artists.forEach(function (artist) {
+      var tile = document.createElement("article");
+      tile.className = "artist-tile" + (artist.featured ? " is-featured" : "");
+      tile.setAttribute("tabindex", "0");
+      tile.setAttribute("role", "button");
+      tile.setAttribute("aria-label", "View profile for " + artist.name);
+
+      tile.innerHTML =
+        '<div class="artist-tile-media media-frame">' +
+          '<img src="' + assetUrl(artist.image) + '" alt="Artwork by ' + artist.name + '" loading="lazy" referrerpolicy="no-referrer" />' +
+          '<div class="media-fallback"><span class="t-display-md">' + artist.name + "</span></div>" +
+        "</div>" +
+        '<div class="artist-tile-meta">' +
+          '<h2 class="artist-tile-name">' + artist.name + "</h2>" +
+          '<span class="t-ui t-ui-muted">' + artist.origin + " · " + artist.medium + "</span>" +
+        "</div>";
+
+      var img = tile.querySelector("img");
+      if (img) {
+        img.addEventListener("error", function () {
+          img.parentElement.classList.add("is-broken");
+        });
+      }
+
+      function openArtistModal() {
+        if (!modal) return;
+        document.getElementById("lbImg").src = assetUrl(artist.image);
+        document.getElementById("lbImg").alt = "Artwork by " + artist.name;
+        document.getElementById("lbKicker").textContent = artist.origin + " · " + artist.medium;
+        document.getElementById("lbTitle").textContent = artist.name;
+        document.getElementById("lbBio").textContent = artist.bio;
+        modal.classList.add("is-open");
+        modal.setAttribute("aria-hidden", "false");
+        document.body.classList.add("drawer-open");
+      }
+
+      tile.addEventListener("click", openArtistModal);
+      tile.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openArtistModal();
+        }
+      });
+
+      grid.appendChild(tile);
+    });
+
+    if (modal) {
+      var closeBtn = modal.querySelector("[data-close-lightbox]");
+      if (closeBtn) closeBtn.addEventListener("click", closeLightbox);
+      modal.addEventListener("click", function (e) {
+        if (e.target === modal) closeLightbox();
+      });
+    }
+  }
+
+  /* 8. Exhibition Monograph Detail Hydration */
+  function initExhibitionDetail() {
+    var root = document.getElementById("exhibitionDetailRoot");
+    if (!root || !global.VHC_DATA) return;
+
+    var params = new URLSearchParams(global.location.search);
+    var slug = params.get("slug");
+    var list = global.VHC_DATA.exhibitions;
+    var idx = list.findIndex(function (e) { return e.slug === slug; });
+    if (idx === -1) idx = 0;
+
+    var ex = list[idx];
+    var prevEx = list[(idx - 1 + list.length) % list.length];
+    var nextEx = list[(idx + 1) % list.length];
+
+    document.title = ex.title + " — Vida Heydari Contemporary";
+    document.getElementById("detailIndex").textContent = "Exhibition " + ex.index + " · " + ex.status;
+    document.getElementById("detailTitle").textContent = ex.title;
+    document.getElementById("detailArtists").textContent = ex.artists;
+    document.getElementById("detailDates").textContent = ex.dates;
+    document.getElementById("detailVenue").textContent = ex.venue;
+    document.getElementById("detailCategory").textContent = ex.category;
+    document.getElementById("detailImg").src = assetUrl(ex.image);
+    document.getElementById("detailImg").alt = ex.title + " — " + ex.artists;
+
+    var swatchesEl = document.getElementById("detailSwatches");
+    swatchesEl.innerHTML = ex.colors
+      .map(function (c) {
+        return '<span class="palette-swatch" style="background-color:' + c + '" title="' + c + '"></span>';
+      })
+      .join("");
+
+    var essayEl = document.getElementById("detailEssayBody");
+    essayEl.innerHTML =
+      '<p class="manifesto-quote" style="font-size: clamp(22px, 2.2vw, 32px);">' + ex.summary + "</p>" +
+      ex.essay.map(function (p) { return '<p class="t-body">' + p + "</p>"; }).join("");
+
+    var prevLink = document.getElementById("detailPrev");
+    var nextLink = document.getElementById("detailNext");
+    prevLink.href = "exhibition-detail.html?slug=" + encodeURIComponent(prevEx.slug);
+    prevLink.textContent = "← " + prevEx.title;
+    nextLink.href = "exhibition-detail.html?slug=" + encodeURIComponent(nextEx.slug);
+    nextLink.textContent = nextEx.title + " →";
+  }
+
+  /* 9. About Page Honors Table */
+  function initAboutHighlights() {
+    var table = document.getElementById("aboutHighlightsTable");
+    if (!table || !global.VHC_DATA) return;
+    global.VHC_DATA.gallery.fairsAndHighlights.forEach(function (item) {
+      var row = document.createElement("div");
+      row.className = "tabular-row";
+      row.innerHTML =
+        "<span>" + item.title + "</span>" +
+        '<span class="tabular-mid t-ui-muted">' + item.detail + "</span>" +
+        '<span class="t-mono t-ui-muted">' + item.year + "</span>";
+      table.appendChild(row);
+    });
+  }
+
+  /* Boot */
+  document.addEventListener("DOMContentLoaded", function () {
+    initPageVeil();
+    initPuneClock();
+    initContactDrawer();
+    initMobileMenu();
+    initScrollReveal();
+
+    if (global.VHCAudio) global.VHCAudio.bind();
+    if (global.VHCCylinder) global.VHCCylinder.init();
+
+    renderExhibitionStack("homeExhibitionsStack", 7);
+    renderExhibitionStack("allExhibitionsStack", 0);
+    initArtistsGrid();
+    initExhibitionDetail();
+    initAboutHighlights();
+  });
+})(window);

@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Exhibitions — Vida Heydari Contemporary (VHC)</title>
+    <meta
+      name="description"
+      content="Complete archive of contemporary art exhibitions curated at Vida Heydari Contemporary in Pune and partner venues."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/tokens.css" />
+    <link rel="stylesheet" href="../css/base.css" />
+    <link rel="stylesheet" href="../css/components.css" />
+    <link rel="stylesheet" href="../css/pages.css" />
+  </head>
+  <body>
+    <div id="pageVeil" class="page-veil" aria-hidden="true"></div>
+
+    <header class="subpage-header">
+      <a href="../index.html" class="brand-wordmark">
+        <img src="../assets/images/vhc-logo.jpg" alt="VHC Logo" class="brand-logo-img" referrerpolicy="no-referrer" />
+        <span>VHC Art Gallery</span>
+      </a>
+      <nav class="subpage-nav" aria-label="Subpage Navigation">
+        <a href="../index.html" class="link-underline">Home</a>
+        <a href="./exhibitions.html" class="link-underline is-active">Exhibitions</a>
+        <a href="./artists.html" class="link-underline">Artists</a>
+        <a href="./about.html" class="link-underline">About</a>
+        <a href="./kitchen.html" class="link-underline">Kitchen</a>
+        <button type="button" class="link-underline" data-open-contact>Contact</button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="archive-section" style="border-top: none; padding-top: 56px;">
+        <div class="grid-16 archive-header">
+          <div class="archive-kicker">
+            <span class="t-ui t-ui-muted">Exhibition Program 2024–2027</span>
+          </div>
+          <div class="archive-heading-wrap">
+            <h1 class="t-display-xl">Exhibitions</h1>
+          </div>
+          <div class="archive-filter-col" role="group" aria-label="Filter exhibitions">
+            <button type="button" class="filter-tab is-active" data-ex-filter="all">All (14)</button>
+            <button type="button" class="filter-tab" data-ex-filter="solo">Solo</button>
+            <button type="button" class="filter-tab" data-ex-filter="group">Group</button>
+            <button type="button" class="filter-tab" data-ex-filter="painting">Painting &amp; Duo</button>
+            <button type="button" class="filter-tab" data-ex-filter="sculpture">Sculpture</button>
+          </div>
+        </div>
+
+        <div id="allExhibitionsStack" class="exhibition-stack"></div>
+      </section>
+    </main>
+
+    <nav class="bottom-dock blend-diff" aria-label="Primary Navigation">
+      <div class="dock-brand">
+        <span class="t-ui">Vida Heydari Contemporary</span>
+        <span class="t-ui label-muted">Koregaon Park, Pune</span>
+      </div>
+      <div class="dock-nav">
+        <span class="dock-nav-arrow" aria-hidden="true">→</span>
+        <div class="dock-nav-links">
+          <a href="./exhibitions.html" class="link-underline is-active">Exhibitions</a>
+          <a href="./artists.html" class="link-underline">Artists</a>
+          <a href="./about.html" class="link-underline">About</a>
+          <a href="./kitchen.html" class="link-underline">Kitchen</a>
+          <button type="button" class="link-underline" data-open-contact>Contact</button>
+        </div>
+      </div>
+      <div class="dock-audio">
+        <button type="button" class="audio-toggle-btn link-underline" data-audio-toggle aria-pressed="false">
+          <span>Audio</span> <span data-audio-state>Off</span>
+        </button>
+      </div>
+      <div class="dock-clock">
+        <span class="t-ui label-muted">Gallery Time</span>
+        <span class="t-ui t-mono" data-pune-clock>PUNE, 12:00</span>
+      </div>
+      <div class="dock-inquiry">
+        <span class="t-ui label-muted">For inquiries</span>
+        <button type="button" class="t-ui link-underline" data-open-contact>info@vhc.art</button>
+      </div>
+      <button type="button" class="dock-mobile-trigger" data-open-mobile-menu aria-label="Open menu">Menu</button>
+    </nav>
+
+    <div id="mobileMenuOverlay" class="mobile-menu-overlay" aria-hidden="true">
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <span class="brand-wordmark">VHC Art Gallery</span>
+        <button type="button" class="drawer-close-btn" data-close-mobile-menu>Close ✕</button>
+      </div>
+      <div class="mobile-nav-list">
+        <a href="../index.html">Home</a>
+        <a href="./exhibitions.html">Exhibitions</a>
+        <a href="./artists.html">Artists</a>
+        <a href="./about.html">About</a>
+        <a href="./kitchen.html">Kitchen</a>
+        <button type="button" data-open-contact>Contact</button>
+      </div>
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <button type="button" class="audio-toggle-btn" data-audio-toggle aria-pressed="false">
+          <span>Audio:</span> <span data-audio-state>Off</span>
+        </button>
+        <span class="t-ui t-mono" data-pune-clock>PUNE, 12:00</span>
+      </div>
+    </div>
+
+    <aside id="contactDrawer" class="contact-drawer" aria-hidden="true" aria-label="Gallery Contact">
+      <div class="drawer-topbar">
+        <span class="brand-wordmark">Vida Heydari Contemporary</span>
+        <button type="button" class="drawer-close-btn" data-close-contact>Close ✕</button>
+      </div>
+      <div class="drawer-body">
+        <div class="drawer-headline-col">
+          <span class="t-ui t-ui-muted">Visit &amp; Acquisitions</span>
+          <h2 class="t-display-xl">Come Say Hi</h2>
+          <p class="t-body">Private viewing appointments, exhibition catalogs, and collector inquiries at our Koregaon Park gallery in Pune.</p>
+          <div>
+            <span class="t-ui t-ui-muted">Address</span>
+            <p class="t-body" style="margin-top: 4px;">Marvel Alaina, Lane 8, Koregaon Park, Pune, Maharashtra 411001, India</p>
+          </div>
+        </div>
+        <div class="drawer-links-col">
+          <div class="drawer-block">
+            <span class="t-ui t-ui-muted">Drop us a line (Click to copy)</span>
+            <button type="button" class="copy-trigger" data-copy-value="info@vhc.art">
+              <span>info@vhc.art</span> <span class="copy-feedback">Copied</span>
+            </button>
+          </div>
+          <div class="drawer-block">
+            <span class="t-ui t-ui-muted">Gallery Desk (Click to copy)</span>
+            <button type="button" class="copy-trigger" data-copy-value="+918530860888">
+              <span>(+91) 853 086 0888</span> <span class="copy-feedback">Copied</span>
+            </button>
+          </div>
+          <div class="drawer-block">
+            <span class="t-ui t-ui-muted">Exhibition Hours</span>
+            <p class="t-display-md" style="font-size: 22px;">Mon – Sat, 10:00 – 18:30</p>
+          </div>
+          <div class="drawer-block">
+            <span class="t-ui t-ui-muted">Social</span>
+            <a href="https://www.instagram.com/vhc.art" target="_blank" rel="noopener noreferrer" class="t-display-md link-underline" style="font-size: 22px; width: fit-content;">Instagram @vhc.art ↗</a>
+            <a href="https://www.instagram.com/vhc.kitchen" target="_blank" rel="noopener noreferrer" class="t-display-md link-underline" style="font-size: 22px; width: fit-content;">VHC Kitchen @vhc.kitchen ↗</a>
+          </div>
+        </div>
+      </div>
+      <div class="drawer-footer">
+        <span>Founded December 2020 · Curated by Vida Heydari</span>
+        <span data-pune-clock>PUNE, 12:00</span>
+        <span>&copy; 2026 Vida Heydari Contemporary</span>
+      </div>
+    </aside>
+
+    <script>window.VHC_PATH_PREFIX = "../";</script>
+    <script src="../js/data.js"></script>
+    <script src="../js/audio.js"></script>
+    <script src="../js/main.js"></script>
+  </body>
+</html>
