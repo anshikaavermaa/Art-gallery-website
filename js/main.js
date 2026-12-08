@@ -372,7 +372,6 @@
     initMobileMenu();
     initScrollReveal();
 
-    if (global.VHCAudio) global.VHCAudio.bind();
     if (global.VHCCylinder) global.VHCCylinder.init();
 
     renderExhibitionStack("homeExhibitionsStack", 7);
