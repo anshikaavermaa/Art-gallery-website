@@ -1,69 +1,42 @@
 /* ==========================================================================
-   VHC Art Gallery — Core Components
-   1. 100dvh 3D Cylinder Hero & 16-Col HUD
+   VHC Art Gallery — Core Components (Overlap-Free & Accessible Across All Devices)
+   1. Responsive Hero Stage & 3D Cylinder Showcase
    2. Selected Exhibitions Archive Stack
-   3. Fixed Bottom Navigation Dock (mix-blend-mode: difference)
+   3. Persistent Frosted Bottom Navigation Dock
    4. Full-Screen Contact / Inquiry Drawer (#ececec)
-   5. Mobile Navigation Drawer & Exhibition Lightbox Modal
+   5. Mobile Navigation Drawer, Lightbox Modal & Footer
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
-   1. HERO VIEWPORT & 3D CYLINDER WHEEL
+   1. HERO VIEWPORT & 3D CYLINDER WHEEL (Zero-Overlap Flow Grid)
    -------------------------------------------------------------------------- */
 .hero-stage {
   position: relative;
   width: 100%;
-  height: 100dvh;
-  min-height: 620px;
-  max-height: 100dvh;
+  min-height: calc(100svh - 72px);
   background-color: var(--bg-canvas);
-  overflow: hidden;
   display: flex;
-  align-items: center;
-  justify-content: center;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 20px var(--page-padding) 32px;
+  gap: 24px;
   user-select: none;
 }
 
-/* Atmospheric top & bottom fades matching huyml.co */
-.hero-fade-top {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 24%;
-  background: linear-gradient(180deg, rgba(236, 236, 236, 0.88) 0%, rgba(236, 236, 236, 0) 100%);
-  pointer-events: none;
-  z-index: 6;
-}
-
-.hero-fade-bottom {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 26%;
-  background: linear-gradient(180deg, rgba(237, 237, 237, 0) 0%, rgba(237, 237, 237, 0.92) 100%);
-  pointer-events: none;
-  z-index: 6;
-}
-
-/* Subtle top-left VHC mark inside hero */
+/* Top Bar inside Hero */
 .hero-top-brand {
-  position: absolute;
-  top: 20px;
-  left: 20px;
-  right: 20px;
-  z-index: 12;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  pointer-events: none;
+  gap: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border-hairline);
 }
 
-.hero-top-brand a,
-.hero-top-brand button {
-  pointer-events: auto;
+.hero-top-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
 }
 
 .brand-wordmark {
@@ -86,12 +59,76 @@
   filter: contrast(1.05);
 }
 
-/* 3D Cylinder Stage */
+/* 3-Zone Hero Showcase Grid: Left Info | Center 3D Wheel | Right Monograph */
+.hero-showcase-grid {
+  display: grid;
+  grid-template-columns: minmax(180px, 2.5fr) minmax(0, 6.5fr) minmax(250px, 3.5fr);
+  gap: 24px 32px;
+  align-items: center;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+/* Left Rail: Odometer + Artists */
+.hero-left-rail {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 28px;
+  min-width: 0;
+  align-self: stretch;
+  padding: 12px 0;
+}
+
+.hud-artists-col {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.hud-odometer-col {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.odometer-wrap {
+  display: inline-flex;
+  align-items: baseline;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(24px, 2.4vw, 34px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--ink-primary);
+}
+
+.odometer-digit-slot {
+  display: inline-block;
+  height: 1em;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+
+.odometer-digit-inner {
+  display: block;
+  transition: transform 340ms var(--ease-expo);
+}
+
+.odometer-total {
+  font-size: 13px;
+  color: var(--ink-muted);
+  margin-left: 4px;
+}
+
+/* Center 3D Cylinder Stage (strictly contained so it never overlaps rails) */
 .cylinder-viewport {
   position: relative;
   width: 100%;
-  height: 100%;
-  perspective: 1600px;
+  height: clamp(340px, 54vh, 520px);
+  perspective: 1400px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -101,13 +138,34 @@
   z-index: 2;
 }
 
+.cylinder-viewport::before,
+.cylinder-viewport::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 10%;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.cylinder-viewport::before {
+  left: 0;
+  background: linear-gradient(90deg, var(--bg-canvas) 0%, rgba(236, 236, 236, 0) 100%);
+}
+
+.cylinder-viewport::after {
+  right: 0;
+  background: linear-gradient(270deg, var(--bg-canvas) 0%, rgba(236, 236, 236, 0) 100%);
+}
+
 .cylinder-viewport.is-grabbing {
   cursor: grabbing;
 }
 
 .cylinder-ring {
   position: relative;
-  width: min(460px, 72vw);
+  width: min(390px, 66%);
   aspect-ratio: 5 / 4;
   transform-style: preserve-3d;
   will-change: transform;
@@ -140,152 +198,76 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(0,0,0,0.04) 0%, rgba(0,0,0,0.22) 100%);
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.04) 0%, rgba(0, 0, 0, 0.2) 100%);
   opacity: 0.7;
   transition: opacity 280ms ease;
 }
 
 .cylinder-slide.is-active::after {
-  opacity: 0.25;
+  opacity: 0.2;
 }
 
-/* Hero Middle 16-Column Info Overlay (mirrors .framer-thcsc6) */
-.hero-mid-hud {
-  position: absolute;
-  top: calc(50% - 97px);
-  left: 0;
-  right: 0;
-  height: 194px;
-  padding: 20px;
-  z-index: 8;
-  pointer-events: none;
-  align-items: start;
-}
-
-.hero-mid-hud a,
-.hero-mid-hud button {
-  pointer-events: auto;
-}
-
-.hud-artists-col {
-  grid-column: 1 / span 3;
+/* Right Rail: Dates, Title, Summary, Swatches & Wheel Controls */
+.hero-right-rail {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  justify-content: space-between;
+  gap: 20px;
   min-width: 0;
+  align-self: stretch;
+  padding: 12px 0;
 }
 
 .hud-meta-col {
-  grid-column: 10 / span 4;
   display: flex;
   flex-direction: column;
-  gap: 18px;
-  min-width: 0;
+  gap: 10px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border-hairline);
 }
 
 .hud-meta-row {
   display: flex;
-  gap: 12px 24px;
+  gap: 6px 14px;
   align-items: baseline;
   flex-wrap: wrap;
 }
 
 .hud-meta-label {
-  width: 84px;
+  min-width: 96px;
   flex-shrink: 0;
 }
 
-.hud-scroll-col {
-  grid-column: 15 / span 2;
-  display: flex;
-  justify-content: flex-end;
-  align-items: flex-start;
-}
-
-/* Hero Bottom 16-Column Info Overlay (mirrors .framer-1e0z5mv) */
-.hero-bottom-hud {
-  position: absolute;
-  bottom: 58px;
-  left: 0;
-  right: 0;
-  z-index: 8;
-  pointer-events: none;
-  align-items: end;
-}
-
-.hero-bottom-hud a,
-.hero-bottom-hud button {
-  pointer-events: auto;
-}
-
-/* Odometer Counter 01/14 */
-.hud-odometer-col {
-  grid-column: 1 / span 3;
-  display: flex;
-  align-items: flex-end;
-  gap: 6px;
-}
-
-.odometer-wrap {
-  display: inline-flex;
-  align-items: baseline;
-  font-family: var(--font-mono);
-  font-variant-numeric: tabular-nums;
-  font-size: clamp(22px, 2.2vw, 32px);
-  font-weight: 500;
-  line-height: 1;
-  letter-spacing: -0.02em;
-}
-
-.odometer-digit-slot {
-  display: inline-block;
-  height: 1em;
-  overflow: hidden;
-  vertical-align: bottom;
-}
-
-.odometer-digit-inner {
-  display: block;
-  transition: transform 340ms var(--ease-expo);
-}
-
-.odometer-total {
-  font-size: 13px;
-  opacity: 0.55;
-  margin-left: 2px;
-}
-
-/* Active Exhibition Description & Swatches */
 .hud-desc-col {
-  grid-column: 10 / span 5;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 12px;
   min-width: 0;
 }
 
 .hud-title-active {
   font-family: var(--font-display);
-  font-size: clamp(20px, 2vw, 28px);
+  font-size: clamp(22px, 2.1vw, 30px);
   text-transform: uppercase;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.01em;
   line-height: 1.15;
   overflow-wrap: break-word;
 }
 
 .hud-summary {
-  max-width: 34ch;
-  line-height: 1.45;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink-muted);
 }
 
 .hud-actions-row {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 14px;
   flex-wrap: wrap;
 }
 
-/* 3 Color Swatches (23px x 23px from huyml.co) */
+/* 3 Color Swatches (23px x 23px) */
 .palette-triad {
   display: inline-flex;
   align-items: center;
@@ -296,7 +278,7 @@
   width: 23px;
   height: 23px;
   display: block;
-  border: 1px solid rgba(128, 128, 128, 0.25);
+  border: 1px solid rgba(24, 24, 24, 0.18);
   transition: transform 200ms var(--ease-expo);
 }
 
@@ -304,169 +286,122 @@
   transform: scale(1.1);
 }
 
-.hud-controls-col {
-  grid-column: 15 / span 2;
+.hud-controls-row {
   display: flex;
-  justify-content: flex-end;
-  align-items: flex-end;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.hud-controls-btns {
+  display: inline-flex;
+  align-items: center;
   gap: 8px;
 }
 
 .wheel-step-btn {
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid rgba(255, 255, 255, 0.35);
+  border: 1px solid var(--border-strong);
   border-radius: 50%;
-  transition: background-color 180ms ease, transform 180ms var(--ease-expo);
+  color: var(--ink-primary);
+  background-color: transparent;
+  transition: background-color 180ms ease, color 180ms ease, transform 180ms var(--ease-expo);
 }
 
 .wheel-step-btn:hover {
-  background-color: rgba(255, 255, 255, 0.16);
-  transform: scale(1.06);
+  background-color: var(--ink-primary);
+  color: #ffffff;
+  transform: scale(1.05);
 }
 
+/* Tablet & Mobile Hero Reflow */
 @media (max-width: 1099.98px) {
   .hero-stage {
-    height: auto;
-    min-height: 100svh;
-    max-height: none;
-    flex-direction: column;
-    justify-content: flex-start;
-    gap: 12px;
-    padding-top: 64px;
-    padding-bottom: 32px;
-  }
-  .hero-fade-top,
-  .hero-fade-bottom {
-    display: none;
+    min-height: auto;
+    padding: 16px 16px 28px;
+    gap: 16px;
   }
   .hero-top-brand {
-    top: 14px;
-    left: 16px;
-    right: 16px;
-    mix-blend-mode: normal;
-    color: var(--ink-primary);
+    padding-bottom: 12px;
   }
-  .hero-top-brand .label-muted {
-    color: var(--ink-muted);
-    font-size: 11px;
+  .hero-top-right .hud-scroll-link {
+    display: none;
   }
   .brand-wordmark {
-    font-size: 13px;
+    font-size: 14px;
     letter-spacing: 0.06em;
     gap: 8px;
   }
+  .hero-showcase-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
   .cylinder-viewport {
+    order: 1;
     height: 38vh;
     min-height: 230px;
-    max-height: 340px;
+    max-height: 330px;
     perspective: 1100px;
   }
   .cylinder-ring {
-    width: min(270px, 68vw);
+    width: min(280px, 72vw);
   }
-  .hero-mid-hud {
-    position: relative;
-    top: auto;
-    height: auto;
-    padding: 8px 16px;
-    gap: 12px 16px;
-    mix-blend-mode: normal;
-    color: var(--ink-primary);
+  .hero-left-rail {
+    order: 2;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    padding: 8px 0 0;
+    gap: 16px 24px;
   }
-  .hero-mid-hud .label-muted {
-    color: var(--ink-muted);
-  }
-  .hud-artists-col {
-    grid-column: 1 / -1;
-    gap: 3px;
-  }
-  .hud-meta-col {
-    grid-column: 1 / -1;
-    gap: 6px;
-    padding-top: 8px;
-    border-top: 1px solid var(--border-hairline);
-  }
-  .hud-meta-row {
-    gap: 4px 12px;
-  }
-  .hud-meta-label {
-    width: auto;
-  }
-  .hud-scroll-col {
-    display: none;
-  }
-  .hero-bottom-hud {
-    position: relative;
-    bottom: auto;
-    padding: 8px 16px 12px;
-    gap: 12px;
-    mix-blend-mode: normal;
-    color: var(--ink-primary);
-  }
-  .hud-odometer-col {
-    grid-column: 1 / -1;
-    align-items: center;
-  }
-  .hud-desc-col {
-    grid-column: 1 / -1;
-    gap: 10px;
-  }
-  .hud-summary {
-    max-width: 100%;
-    font-size: 13px;
-    color: var(--ink-muted);
-  }
-  .hud-controls-col {
-    grid-column: 1 / -1;
-    justify-content: flex-start;
-    margin-top: 4px;
-  }
-  .wheel-step-btn {
-    border-color: var(--border-strong);
-    min-width: 44px;
-    min-height: 44px;
+  .hero-right-rail {
+    order: 3;
+    padding: 0;
+    gap: 14px;
   }
 }
 
-@media (max-width: 359.98px) {
-  .hero-top-brand .label-muted {
+@media (max-width: 379.98px) {
+  .hero-top-right {
     display: none;
   }
 }
 
 /* --------------------------------------------------------------------------
-   2. SELECTED EXHIBITIONS ARCHIVE STACK (huyml.co index list)
+   2. SELECTED EXHIBITIONS ARCHIVE STACK (Overlap-Free Fluid Columns)
    -------------------------------------------------------------------------- */
 .archive-section {
   position: relative;
   background-color: var(--bg-canvas);
-  padding: 96px 0 80px;
+  padding: 88px 0 80px;
   border-top: 1px solid var(--border-hairline);
 }
 
 .archive-header {
   align-items: end;
-  margin-bottom: 48px;
+  margin-bottom: 44px;
 }
 
 .archive-kicker {
-  grid-column: 1 / span 4;
+  grid-column: 1 / span 3;
 }
 
 .archive-heading-wrap {
-  grid-column: 5 / span 7;
+  grid-column: 4 / span 6;
 }
 
 .archive-filter-col {
-  grid-column: 12 / span 5;
+  grid-column: 10 / span 7;
   display: flex;
   justify-content: flex-end;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 8px;
 }
 
 .filter-tab {
@@ -478,7 +413,7 @@
   border-radius: var(--radius-sm);
   white-space: nowrap;
   flex-shrink: 0;
-  min-height: 40px;
+  min-height: 44px;
   display: inline-flex;
   align-items: center;
   transition: color var(--duration-fast) ease, background-color var(--duration-fast) ease, border-color var(--duration-fast) ease;
@@ -495,7 +430,7 @@
   border-color: var(--ink-primary);
 }
 
-/* Exhibition Stack Rows */
+/* Exhibition Stack Rows (Explicit non-overlapping tracks on laptop & desktop) */
 .exhibition-stack {
   display: flex;
   flex-direction: column;
@@ -504,9 +439,9 @@
 
 .exhibition-row {
   display: grid;
-  grid-template-columns: repeat(16, minmax(0, 1fr));
-  gap: 16px var(--grid-gutter-x);
-  padding: 28px 0;
+  grid-template-columns: 40px minmax(200px, 1.8fr) minmax(150px, 1fr) minmax(200px, 1.5fr) auto;
+  gap: 18px 28px;
+  padding: 26px 0;
   border-top: 1px solid var(--border-hairline);
   align-items: center;
   position: relative;
@@ -522,29 +457,29 @@
 }
 
 .ex-col-index {
-  grid-column: 1 / span 1;
   color: var(--ink-muted);
 }
 
 .ex-col-title {
-  grid-column: 2 / span 6;
   display: flex;
   flex-direction: column;
   gap: 6px;
+  min-width: 0;
 }
 
 .ex-title-display {
   font-family: var(--font-display);
-  font-size: clamp(24px, 2.5vw, 38px);
-  line-height: 1.12;
+  font-size: clamp(22px, 2.3vw, 34px);
+  line-height: 1.14;
   text-transform: uppercase;
   letter-spacing: 0.01em;
+  overflow-wrap: break-word;
   transition: color 200ms ease, transform 280ms var(--ease-expo);
 }
 
 .exhibition-row:hover .ex-title-display {
   color: var(--accent-vermilion);
-  transform: translateX(6px);
+  transform: translateX(4px);
 }
 
 .ex-meta-inline {
@@ -557,7 +492,7 @@
 }
 
 .ex-col-thumb {
-  grid-column: 8 / span 3;
+  min-width: 0;
 }
 
 .ex-thumb-box {
@@ -580,23 +515,23 @@
 }
 
 .ex-col-details {
-  grid-column: 11 / span 4;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
+  min-width: 0;
 }
 
 .ex-col-swatches {
-  grid-column: 15 / span 2;
   display: flex;
   flex-direction: column;
   align-items: flex-end;
   gap: 12px;
+  white-space: nowrap;
 }
 
 @media (max-width: 1099.98px) {
   .archive-section {
-    padding: 56px 0;
+    padding: 52px 0;
   }
   .archive-kicker,
   .archive-heading-wrap,
@@ -605,18 +540,19 @@
     justify-content: flex-start;
   }
   .exhibition-row {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-columns: 32px minmax(0, 1fr);
+    gap: 14px 12px;
     padding: 22px 0;
   }
   .ex-col-index {
-    grid-column: 1 / span 1;
+    grid-column: 1;
+    align-self: start;
+    padding-top: 4px;
   }
   .ex-col-title {
-    grid-column: 2 / span 5;
+    grid-column: 2;
   }
-  .ex-col-thumb {
-    grid-column: 1 / span 6;
-  }
+  .ex-col-thumb,
   .ex-col-details {
     grid-column: 1 / -1;
   }
@@ -630,10 +566,10 @@
 }
 
 /* --------------------------------------------------------------------------
-   GALLLERY MANIFESTO & KITCHEN TEASER BAND (60-30-10 rhythm)
+   GALLERY MANIFESTO & KITCHEN TEASER BAND
    -------------------------------------------------------------------------- */
 .editorial-band {
-  padding: 88px 0;
+  padding: 84px 0;
   border-top: 1px solid var(--border-hairline);
 }
 
@@ -650,7 +586,7 @@
 
 .manifesto-quote {
   font-family: var(--font-serif-editorial);
-  font-size: clamp(26px, 3vw, 44px);
+  font-size: clamp(24px, 2.8vw, 42px);
   line-height: 1.24;
   color: var(--ink-primary);
   text-wrap: balance;
@@ -688,7 +624,7 @@
 
 @media (max-width: 1099.98px) {
   .editorial-band {
-    padding: 56px 0;
+    padding: 52px 0;
   }
   .band-left,
   .band-right {
@@ -700,7 +636,7 @@
 }
 
 /* --------------------------------------------------------------------------
-   3. PERSISTENT FIXED BOTTOM NAVIGATION DOCK (huyml.co signature)
+   3. PERSISTENT FROSTED BOTTOM NAVIGATION DOCK (Zero Scroll Overlap)
    -------------------------------------------------------------------------- */
 .bottom-dock {
   position: fixed;
@@ -708,38 +644,44 @@
   left: 0;
   right: 0;
   z-index: 30;
-  padding: 16px var(--page-padding);
-  display: grid;
-  grid-template-columns: repeat(16, minmax(0, 1fr));
-  gap: 10px var(--grid-gutter-x);
-  align-items: end;
-  pointer-events: none;
-}
-
-.bottom-dock * {
-  pointer-events: auto;
+  padding: 12px var(--page-padding);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  background-color: rgba(236, 236, 236, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid var(--border-hairline);
+  color: var(--ink-primary);
 }
 
 .dock-brand {
-  grid-column: 1 / span 3;
   display: flex;
   flex-direction: column;
   gap: 2px;
   min-width: 0;
+  flex: 0 1 auto;
+}
+
+.dock-brand span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .dock-nav {
-  grid-column: 4 / span 8;
   display: flex;
   align-items: center;
-  gap: 22px;
+  gap: 18px;
+  flex-shrink: 0;
 }
 
 .dock-nav-arrow {
   display: inline-flex;
   align-items: center;
-  width: 20px;
   flex-shrink: 0;
+  color: var(--ink-muted);
 }
 
 .dock-nav-links {
@@ -757,58 +699,54 @@
   text-transform: uppercase;
   white-space: nowrap;
   flex-shrink: 0;
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.dock-meta-right {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  flex-shrink: 0;
 }
 
 .dock-clock {
-  grid-column: 12 / span 2;
   display: flex;
   flex-direction: column;
   gap: 2px;
+  white-space: nowrap;
 }
 
 .dock-inquiry {
-  grid-column: 14 / span 3;
   display: flex;
   flex-direction: column;
   align-items: flex-end;
   gap: 2px;
   text-align: right;
+  white-space: nowrap;
 }
 
 .dock-mobile-trigger {
   display: none;
 }
 
+@media (max-width: 1199.98px) {
+  .dock-clock {
+    display: none;
+  }
+}
+
 @media (max-width: 1099.98px) {
   .bottom-dock {
-    grid-template-columns: 1fr auto;
-    padding: 12px 16px;
+    padding: 10px 16px;
     gap: 12px;
-    background-color: rgba(236, 236, 236, 0.94);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border-top: 1px solid var(--border-hairline);
-    mix-blend-mode: normal !important;
-    color: var(--ink-primary) !important;
-  }
-  .bottom-dock .label-muted {
-    color: var(--ink-muted) !important;
-  }
-  .dock-brand {
-    grid-column: 1;
-  }
-  .dock-brand span {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
   }
   .dock-nav,
-  .dock-clock,
-  .dock-inquiry {
+  .dock-meta-right {
     display: none;
   }
   .dock-mobile-trigger {
-    grid-column: 2;
     display: inline-flex;
     align-items: center;
     gap: 8px;
@@ -819,13 +757,14 @@
     font-weight: 600;
     letter-spacing: 0.05em;
     text-transform: uppercase;
-    min-height: 40px;
+    min-height: 44px;
     white-space: nowrap;
+    flex-shrink: 0;
   }
 }
 
 /* --------------------------------------------------------------------------
-   4. FULL-SCREEN CONTACT / INQUIRY DRAWER (mirrors huyml.co .framer-sv5ik4)
+   4. FULL-SCREEN CONTACT / INQUIRY DRAWER (#ececec)
    -------------------------------------------------------------------------- */
 .contact-drawer {
   position: fixed;
@@ -870,7 +809,7 @@
   font-weight: 600;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  min-height: 40px;
+  min-height: 44px;
   white-space: nowrap;
   flex-shrink: 0;
   transition: background-color 180ms ease, color 180ms ease;
@@ -918,6 +857,7 @@
   font-family: var(--font-display);
   font-size: clamp(20px, 2vw, 28px);
   text-align: left;
+  min-height: 44px;
   transition: color 180ms ease;
 }
 
@@ -1074,7 +1014,7 @@
   border: 1px solid rgba(255, 255, 255, 0.28);
   border-radius: var(--radius-sm);
   font-size: 12px;
-  min-height: 40px;
+  min-height: 44px;
 }
 
 .lightbox-close:hover {

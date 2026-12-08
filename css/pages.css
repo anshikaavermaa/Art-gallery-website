@@ -31,6 +31,9 @@
   letter-spacing: 0.04em;
   white-space: nowrap;
   flex-shrink: 0;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
 }
 
 @media (max-width: 899.98px) {
@@ -47,6 +50,7 @@
 
 .about-statement-col {
   grid-column: 1 / span 11;
+  min-width: 0;
 }
 
 .about-aside-col {
@@ -55,11 +59,12 @@
   flex-direction: column;
   justify-content: space-between;
   gap: 24px;
+  min-width: 0;
 }
 
 .about-numeral-callout {
   font-family: var(--font-display);
-  font-size: clamp(72px, 10vw, 156px);
+  font-size: clamp(64px, 8.5vw, 140px);
   line-height: 0.9;
   color: var(--ink-primary);
 }
@@ -80,6 +85,7 @@
 
 .about-col-label {
   grid-column: 1 / span 4;
+  min-width: 0;
 }
 
 .about-col-content {
@@ -87,6 +93,7 @@
   display: flex;
   flex-direction: column;
   gap: 24px;
+  min-width: 0;
 }
 
 /* Tabular Honors / Fairs List (huyml.co/about Awards & Talks) */
@@ -254,6 +261,7 @@
 
 .kitchen-media-col {
   grid-column: 8 / span 9;
+  min-width: 0;
 }
 
 .kitchen-media-box {
@@ -278,10 +286,12 @@
 
 .kitchen-quote-label {
   grid-column: 1 / span 4;
+  min-width: 0;
 }
 
 .kitchen-quote-body {
   grid-column: 6 / span 10;
+  min-width: 0;
 }
 
 .menu-grid {
@@ -344,6 +354,8 @@
 
 .detail-title-col {
   grid-column: 1 / span 10;
+  min-width: 0;
+  overflow-wrap: break-word;
 }
 
 .detail-meta-col {
@@ -351,6 +363,7 @@
   display: flex;
   flex-direction: column;
   gap: 14px;
+  min-width: 0;
 }
 
 .detail-banner {
@@ -378,6 +391,7 @@
 
 .detail-essay-left {
   grid-column: 1 / span 4;
+  min-width: 0;
 }
 
 .detail-essay-right {
@@ -385,6 +399,7 @@
   display: flex;
   flex-direction: column;
   gap: 22px;
+  min-width: 0;
 }
 
 .detail-pager {

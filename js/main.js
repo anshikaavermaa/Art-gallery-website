@@ -52,6 +52,10 @@
   }
 
   /* 3. Contact Drawer + Click-to-Copy */
+  var lastContactTrigger = null;
+  var lastMobileTrigger = null;
+  var lastLightboxTrigger = null;
+
   function initContactDrawer() {
     var drawer = document.getElementById("contactDrawer");
     if (!drawer) return;
@@ -59,23 +63,34 @@
     var openBtns = document.querySelectorAll("[data-open-contact]");
     var closeBtns = drawer.querySelectorAll("[data-close-contact]");
 
-    function openDrawer() {
+    function openDrawer(triggerEl) {
+      if (triggerEl) lastContactTrigger = triggerEl;
       drawer.classList.add("is-open");
       drawer.setAttribute("aria-hidden", "false");
       document.body.classList.add("drawer-open");
+      var closeBtn = drawer.querySelector("[data-close-contact]");
+      if (closeBtn) {
+        setTimeout(function () { closeBtn.focus(); }, 60);
+      }
     }
 
     function closeDrawer() {
+      var wasOpen = drawer.classList.contains("is-open");
       drawer.classList.remove("is-open");
       drawer.setAttribute("aria-hidden", "true");
       document.body.classList.remove("drawer-open");
+      if (wasOpen && lastContactTrigger && typeof lastContactTrigger.focus === "function") {
+        lastContactTrigger.focus();
+        lastContactTrigger = null;
+      }
     }
 
     openBtns.forEach(function (b) {
       b.addEventListener("click", function (e) {
         e.preventDefault();
-        closeMobileMenu();
-        openDrawer();
+        closeMobileMenu(false);
+        closeLightbox(false);
+        openDrawer(b);
       });
     });
 
@@ -86,8 +101,8 @@
     global.addEventListener("keydown", function (e) {
       if (e.key === "Escape") {
         closeDrawer();
-        closeMobileMenu();
-        closeLightbox();
+        closeMobileMenu(true);
+        closeLightbox(true);
       }
     });
 
@@ -111,12 +126,19 @@
   }
 
   /* 4. Mobile Menu Overlay */
-  function closeMobileMenu() {
+  function closeMobileMenu(restoreFocus) {
     var overlay = document.getElementById("mobileMenuOverlay");
     if (!overlay) return;
+    var wasOpen = overlay.classList.contains("is-open");
     overlay.classList.remove("is-open");
     overlay.setAttribute("aria-hidden", "true");
     document.body.classList.remove("drawer-open");
+    var openBtn = document.querySelector("[data-open-mobile-menu]");
+    if (openBtn) openBtn.setAttribute("aria-expanded", "false");
+    if (restoreFocus !== false && wasOpen && lastMobileTrigger && typeof lastMobileTrigger.focus === "function") {
+      lastMobileTrigger.focus();
+      lastMobileTrigger = null;
+    }
   }
 
   function initMobileMenu() {
@@ -127,13 +149,18 @@
 
     if (openBtn) {
       openBtn.addEventListener("click", function () {
+        lastMobileTrigger = openBtn;
         overlay.classList.add("is-open");
         overlay.setAttribute("aria-hidden", "false");
+        openBtn.setAttribute("aria-expanded", "true");
         document.body.classList.add("drawer-open");
+        if (closeBtn) {
+          setTimeout(function () { closeBtn.focus(); }, 60);
+        }
       });
     }
     if (closeBtn) {
-      closeBtn.addEventListener("click", closeMobileMenu);
+      closeBtn.addEventListener("click", function () { closeMobileMenu(true); });
     }
   }
 
@@ -226,20 +253,29 @@
     var filterBtns = document.querySelectorAll("[data-ex-filter]");
     filterBtns.forEach(function (btn) {
       btn.addEventListener("click", function () {
-        filterBtns.forEach(function (b) { b.classList.remove("is-active"); });
+        filterBtns.forEach(function (b) {
+          b.classList.remove("is-active");
+          b.setAttribute("aria-pressed", "false");
+        });
         btn.classList.add("is-active");
+        btn.setAttribute("aria-pressed", "true");
         draw(btn.getAttribute("data-ex-filter"));
       });
     });
   }
 
   /* 7. Artists Playground Grid & Lightbox Modal */
-  function closeLightbox() {
+  function closeLightbox(restoreFocus) {
     var modal = document.getElementById("lightboxModal");
     if (!modal) return;
+    var wasOpen = modal.classList.contains("is-open");
     modal.classList.remove("is-open");
     modal.setAttribute("aria-hidden", "true");
     document.body.classList.remove("drawer-open");
+    if (restoreFocus !== false && wasOpen && lastLightboxTrigger && typeof lastLightboxTrigger.focus === "function") {
+      lastLightboxTrigger.focus();
+      lastLightboxTrigger = null;
+    }
   }
 
   function initArtistsGrid() {
@@ -274,6 +310,7 @@
 
       function openArtistModal() {
         if (!modal) return;
+        lastLightboxTrigger = tile;
         document.getElementById("lbImg").src = assetUrl(artist.image);
         document.getElementById("lbImg").alt = "Artwork by " + artist.name;
         document.getElementById("lbKicker").textContent = artist.origin + " · " + artist.medium;
@@ -282,6 +319,10 @@
         modal.classList.add("is-open");
         modal.setAttribute("aria-hidden", "false");
         document.body.classList.add("drawer-open");
+        var closeBtn = modal.querySelector("[data-close-lightbox]");
+        if (closeBtn) {
+          setTimeout(function () { closeBtn.focus(); }, 60);
+        }
       }
 
       tile.addEventListener("click", openArtistModal);
@@ -296,10 +337,12 @@
     });
 
     if (modal) {
-      var closeBtn = modal.querySelector("[data-close-lightbox]");
-      if (closeBtn) closeBtn.addEventListener("click", closeLightbox);
+      var closeBtns = modal.querySelectorAll("[data-close-lightbox]");
+      closeBtns.forEach(function (closeBtn) {
+        closeBtn.addEventListener("click", function () { closeLightbox(true); });
+      });
       modal.addEventListener("click", function (e) {
-        if (e.target === modal) closeLightbox();
+        if (e.target === modal) closeLightbox(true);
       });
     }
   }

@@ -26,18 +26,16 @@
     <link rel="stylesheet" href="./css/components.css" />
   </head>
   <body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
     <div id="pageVeil" class="page-veil" aria-hidden="true"></div>
 
     <!-- =====================================================================
-         HERO STAGE: 100dvh 3D Cylindrical Exhibition Wheel + 16-Col HUD
+         HERO STAGE: Overlap-Free 3-Zone 3D Exhibition Wheel + Editorial Rails
          ===================================================================== -->
-    <main>
+    <main id="main-content">
       <section class="hero-stage" aria-label="Featured Exhibitions Wheel">
-        <div class="hero-fade-top" aria-hidden="true"></div>
-        <div class="hero-fade-bottom" aria-hidden="true"></div>
-
         <!-- Minimal Top Wordmark Bar -->
-        <header class="hero-top-brand blend-diff">
+        <header class="hero-top-brand">
           <a href="./index.html" class="brand-wordmark" aria-label="Vida Heydari Contemporary Home">
             <img
               src="./assets/images/vhc-logo.jpg"
@@ -47,109 +45,115 @@
             />
             <span>VHC Art Gallery</span>
           </a>
-          <span class="t-ui label-muted">Koregaon Park · Pune</span>
-        </header>
-
-        <!-- 3D Interactive Cylinder Showcase -->
-        <div
-          id="cylinderViewport"
-          class="cylinder-viewport"
-          aria-label="Drag or use arrow keys to rotate through VHC exhibitions"
-        >
-          <div id="cylinderRing" class="cylinder-ring"></div>
-        </div>
-
-        <!-- Middle 16-Column HUD Overlay (mix-blend-mode: difference) -->
-        <div class="hero-mid-hud grid-16 blend-diff">
-          <div class="hud-artists-col">
-            <span class="t-ui label-muted">Artists</span>
-            <p id="hudArtists" class="t-ui blur-reveal" data-hud-blur>
-              Prajith Elampilal &amp; Ramansh Bhargava
-            </p>
-          </div>
-
-          <div class="hud-meta-col">
-            <div class="hud-meta-row">
-              <span id="hudStatus" class="t-ui label-muted blur-reveal" data-hud-blur>
-                Current Exhibition
-              </span>
-              <span id="hudDates" class="t-ui blur-reveal" data-hud-blur>
-                November 28, 2026 – January 2, 2027
-              </span>
-            </div>
-            <div class="hud-meta-row">
-              <span class="t-ui label-muted">Program</span>
-              <span id="hudVenue" class="t-ui blur-reveal" data-hud-blur>
-                Duo Exhibition
-              </span>
-            </div>
-          </div>
-
-          <div class="hud-scroll-col">
-            <a href="#selected-exhibitions" class="t-ui label-muted link-underline">
+          <div class="hero-top-right">
+            <span class="t-ui label-muted">Koregaon Park · Pune</span>
+            <a href="#selected-exhibitions" class="t-ui label-muted link-underline hud-scroll-link">
               Scroll ↓
             </a>
           </div>
-        </div>
+        </header>
 
-        <!-- Bottom 16-Column HUD Overlay (Odometer + Active Monograph Summary) -->
-        <div class="hero-bottom-hud grid-16 blend-diff">
-          <div class="hud-odometer-col" aria-live="polite">
-            <div class="odometer-wrap">
-              <span class="odometer-digit-slot">
-                <span id="odoTens" class="odometer-digit-inner">
-                  0<br />1<br />2<br />3<br />4<br />5<br />6<br />7<br />8<br />9
-                </span>
-              </span>
-              <span class="odometer-digit-slot">
-                <span id="odoOnes" class="odometer-digit-inner">
-                  0<br />1<br />2<br />3<br />4<br />5<br />6<br />7<br />8<br />9
-                </span>
-              </span>
-              <span id="odoTotal" class="odometer-total">/ 14</span>
+        <!-- 3-Zone Responsive Showcase Grid -->
+        <div class="hero-showcase-grid">
+          <!-- Left Rail: Artists + Odometer -->
+          <div class="hero-left-rail">
+            <div class="hud-artists-col">
+              <span class="t-ui label-muted">Artists</span>
+              <p id="hudArtists" class="t-ui blur-reveal" data-hud-blur>
+                Prajith Elampilal &amp; Ramansh Bhargava
+              </p>
             </div>
-          </div>
 
-          <div class="hud-desc-col">
-            <h1 id="hudTitle" class="hud-title-active blur-reveal" data-hud-blur>
-              (Not) In Plain Sight
-            </h1>
-            <p id="hudSummary" class="t-ui hud-summary blur-reveal" data-hud-blur>
-              A two-person exhibition examining perception, peripheral architecture, and the fragile threshold between what is deliberately revealed and what quietly persists out of frame.
-            </p>
-            <div class="hud-actions-row">
-              <div id="hudSwatches" class="palette-triad" aria-label="Exhibition color palette">
-                <span class="palette-swatch" style="background-color:#1e2328"></span>
-                <span class="palette-swatch" style="background-color:#d9d4c7"></span>
-                <span class="palette-swatch" style="background-color:#c44d34"></span>
+            <div class="hud-odometer-col" aria-live="polite">
+              <span class="t-ui label-muted">Index</span>
+              <div class="odometer-wrap">
+                <span class="odometer-digit-slot">
+                  <span id="odoTens" class="odometer-digit-inner">
+                    0<br />1<br />2<br />3<br />4<br />5<br />6<br />7<br />8<br />9
+                  </span>
+                </span>
+                <span class="odometer-digit-slot">
+                  <span id="odoOnes" class="odometer-digit-inner">
+                    0<br />1<br />2<br />3<br />4<br />5<br />6<br />7<br />8<br />9
+                  </span>
+                </span>
+                <span id="odoTotal" class="odometer-total">/ 14</span>
               </div>
-              <a
-                id="hudViewLink"
-                href="./pages/exhibition-detail.html?slug=not-in-plain-sight"
-                class="t-ui link-underline"
-              >
-                Explore Exhibition →
-              </a>
             </div>
           </div>
 
-          <div class="hud-controls-col">
-            <button
-              id="wheelPrev"
-              type="button"
-              class="wheel-step-btn"
-              aria-label="Previous exhibition"
-            >
-              ←
-            </button>
-            <button
-              id="wheelNext"
-              type="button"
-              class="wheel-step-btn"
-              aria-label="Next exhibition"
-            >
-              →
-            </button>
+          <!-- Center 3D Interactive Cylinder Showcase -->
+          <div
+            id="cylinderViewport"
+            class="cylinder-viewport"
+            aria-label="Interactive exhibition showcase. Drag or use the Previous and Next controls to browse."
+          >
+            <div id="cylinderRing" class="cylinder-ring"></div>
+          </div>
+
+          <!-- Right Rail: Meta + Active Monograph + Controls -->
+          <div class="hero-right-rail">
+            <div class="hud-meta-col">
+              <div class="hud-meta-row">
+                <span id="hudStatus" class="t-ui label-muted hud-meta-label blur-reveal" data-hud-blur>
+                  Current Exhibition
+                </span>
+                <span id="hudDates" class="t-ui blur-reveal" data-hud-blur>
+                  November 28, 2026 – January 2, 2027
+                </span>
+              </div>
+              <div class="hud-meta-row">
+                <span class="t-ui label-muted hud-meta-label">Program</span>
+                <span id="hudVenue" class="t-ui blur-reveal" data-hud-blur>
+                  Duo Exhibition
+                </span>
+              </div>
+            </div>
+
+            <div class="hud-desc-col">
+              <h1 id="hudTitle" class="hud-title-active blur-reveal" data-hud-blur>
+                (Not) In Plain Sight
+              </h1>
+              <p id="hudSummary" class="t-ui hud-summary blur-reveal" data-hud-blur>
+                A two-person exhibition examining perception, peripheral architecture, and the fragile threshold between what is deliberately revealed and what quietly persists out of frame.
+              </p>
+              <div class="hud-actions-row">
+                <div id="hudSwatches" class="palette-triad" aria-label="Exhibition color palette">
+                  <span class="palette-swatch" style="background-color:#1e2328"></span>
+                  <span class="palette-swatch" style="background-color:#d9d4c7"></span>
+                  <span class="palette-swatch" style="background-color:#c44d34"></span>
+                </div>
+                <a
+                  id="hudViewLink"
+                  href="./pages/exhibition-detail.html?slug=not-in-plain-sight"
+                  class="t-ui link-underline"
+                >
+                  Explore Exhibition →
+                </a>
+              </div>
+            </div>
+
+            <div class="hud-controls-row">
+              <span class="t-ui label-muted">Drag or use arrow keys</span>
+              <div class="hud-controls-btns">
+                <button
+                  id="wheelPrev"
+                  type="button"
+                  class="wheel-step-btn"
+                  aria-label="Previous exhibition"
+                >
+                  ←
+                </button>
+                <button
+                  id="wheelNext"
+                  type="button"
+                  class="wheel-step-btn"
+                  aria-label="Next exhibition"
+                >
+                  →
+                </button>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -166,11 +170,11 @@
             <h2 class="t-display-lg">Selected Exhibitions</h2>
           </div>
           <div class="archive-filter-col" role="group" aria-label="Filter exhibitions">
-            <button type="button" class="filter-tab is-active" data-ex-filter="all">All</button>
-            <button type="button" class="filter-tab" data-ex-filter="solo">Solo</button>
-            <button type="button" class="filter-tab" data-ex-filter="group">Group</button>
-            <button type="button" class="filter-tab" data-ex-filter="painting">Painting &amp; Duo</button>
-            <button type="button" class="filter-tab" data-ex-filter="sculpture">Sculpture</button>
+            <button type="button" class="filter-tab is-active" data-ex-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="filter-tab" data-ex-filter="solo" aria-pressed="false">Solo</button>
+            <button type="button" class="filter-tab" data-ex-filter="group" aria-pressed="false">Group</button>
+            <button type="button" class="filter-tab" data-ex-filter="painting" aria-pressed="false">Painting &amp; Duo</button>
+            <button type="button" class="filter-tab" data-ex-filter="sculpture" aria-pressed="false">Sculpture</button>
           </div>
         </div>
 
@@ -274,9 +278,9 @@
     </main>
 
     <!-- =====================================================================
-         PERSISTENT FIXED BOTTOM DOCK (mix-blend-mode: difference)
+         PERSISTENT FROSTED BOTTOM DOCK
          ===================================================================== -->
-    <nav class="bottom-dock blend-diff" aria-label="Primary Navigation">
+    <nav class="bottom-dock" aria-label="Primary Navigation">
       <div class="dock-brand">
         <span class="t-ui">Vida Heydari Contemporary</span>
         <span class="t-ui label-muted">Koregaon Park, Pune</span>
@@ -293,16 +297,18 @@
         </div>
       </div>
 
-      <div class="dock-clock">
-        <span class="t-ui label-muted">Gallery Time</span>
-        <span class="t-ui t-mono" data-pune-clock>PUNE, 12:00</span>
-      </div>
+      <div class="dock-meta-right">
+        <div class="dock-clock">
+          <span class="t-ui label-muted">Gallery Time</span>
+          <span class="t-ui t-mono" data-pune-clock>PUNE, 12:00</span>
+        </div>
 
-      <div class="dock-inquiry">
-        <span class="t-ui label-muted">For inquiries</span>
-        <button type="button" class="t-ui link-underline" data-open-contact>
-          info@vhc.art
-        </button>
+        <div class="dock-inquiry">
+          <span class="t-ui label-muted">For inquiries</span>
+          <button type="button" class="t-ui link-underline" data-open-contact>
+            info@vhc.art
+          </button>
+        </div>
       </div>
 
       <button
@@ -310,6 +316,8 @@
         class="dock-mobile-trigger"
         data-open-mobile-menu
         aria-label="Open menu"
+        aria-expanded="false"
+        aria-controls="mobileMenuOverlay"
       >
         Menu
       </button>
@@ -318,10 +326,17 @@
     <!-- =====================================================================
          MOBILE MENU OVERLAY
          ===================================================================== -->
-    <div id="mobileMenuOverlay" class="mobile-menu-overlay" aria-hidden="true">
+    <div
+      id="mobileMenuOverlay"
+      class="mobile-menu-overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Mobile Navigation Menu"
+      aria-hidden="true"
+    >
       <div style="display: flex; justify-content: space-between; align-items: center;">
         <span class="brand-wordmark">VHC Art Gallery</span>
-        <button type="button" class="drawer-close-btn" data-close-mobile-menu>
+        <button type="button" class="drawer-close-btn" data-close-mobile-menu aria-label="Close navigation menu">
           Close ✕
         </button>
       </div>
@@ -345,6 +360,8 @@
     <aside
       id="contactDrawer"
       class="contact-drawer"
+      role="dialog"
+      aria-modal="true"
       aria-hidden="true"
       aria-label="Gallery Contact and Visit Information"
     >

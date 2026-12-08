@@ -27,7 +27,7 @@ body {
   font-family: var(--font-sans);
   min-height: 100vh;
   overflow-x: hidden;
-  padding-bottom: 84px; /* Clearance for fixed bottom navigation dock */
+  padding-bottom: 76px; /* Clearance for fixed bottom navigation dock */
 }
 
 body.drawer-open {
@@ -51,6 +51,25 @@ button {
   background: none;
   border: none;
   cursor: pointer;
+}
+
+/* Skip to content link for keyboard & screen-reader accessibility */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 100;
+  padding: 10px 16px;
+  background-color: var(--ink-primary);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  transition: top 160ms ease;
+}
+
+.skip-link:focus {
+  top: 16px;
 }
 
 /* Focus accessibility */
@@ -135,6 +154,10 @@ button {
 }
 
 /* Mix-blend difference overlay layer (huyml.co signature) */
+.label-muted {
+  color: var(--ink-muted);
+}
+
 .blend-diff {
   color: var(--diff-primary);
   mix-blend-mode: difference;

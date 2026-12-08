@@ -13,8 +13,8 @@
 
   --ink-primary: #181818;
   --ink-black: #000000;
-  --ink-muted: rgba(24, 24, 24, 0.56);
-  --ink-subtle: rgba(24, 24, 24, 0.36);
+  --ink-muted: rgba(24, 24, 24, 0.72);
+  --ink-subtle: rgba(24, 24, 24, 0.54);
 
   /* Difference-blend overlay tokens */
   --diff-primary: #ffffff;

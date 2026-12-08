@@ -92,10 +92,10 @@
     var blurTimer = null;
 
     function getRadius() {
-      var w = ring.offsetWidth || 440;
+      var w = ring.offsetWidth || 380;
       var base = Math.round((w / 2) / Math.tan(Math.PI / total));
-      var extra = global.innerWidth < 768 ? 48 : 160;
-      return Math.max(global.innerWidth < 768 ? 320 : 460, base + extra);
+      var extra = global.innerWidth < 768 ? 36 : (global.innerWidth < 1280 ? 96 : 140);
+      return Math.max(global.innerWidth < 768 ? 300 : 440, base + extra);
     }
 
     function layoutRing() {
@@ -104,7 +104,7 @@
         var theta = idx * stepAngle;
         slide.style.transform = "rotateY(" + theta + "deg) translateZ(" + radius + "px)";
       });
-      ring.style.transform = "translateZ(" + (-radius * 0.86) + "px) rotateY(" + currentAngle + "deg)";
+      ring.style.transform = "translateZ(" + (-radius * 0.90) + "px) rotateY(" + currentAngle + "deg)";
     }
 
     function updateOdometer(numStr) {
@@ -155,7 +155,7 @@
 
     function updateSlideDepth() {
       var radius = getRadius();
-      ring.style.transform = "translateZ(" + (-radius * 0.86) + "px) rotateY(" + currentAngle + "deg)";
+      ring.style.transform = "translateZ(" + (-radius * 0.90) + "px) rotateY(" + currentAngle + "deg)";
 
       var rawIdx = Math.round(-currentAngle / stepAngle);
       var normalized = mod(rawIdx, total);
@@ -169,8 +169,11 @@
         var absRel = Math.abs(rel);
         var visibleOpacity = absRel > 105 ? 0.06 : Math.max(0.18, 1 - (absRel / 115));
         slide.style.opacity = visibleOpacity.toFixed(3);
-        slide.classList.toggle("is-active", idx === activeIdx);
+        var isActive = idx === activeIdx;
+        slide.classList.toggle("is-active", isActive);
+        slide.setAttribute("aria-current", isActive ? "true" : "false");
         slide.style.pointerEvents = absRel > 95 ? "none" : "auto";
+        slide.tabIndex = absRel > 65 ? -1 : 0;
       });
     }
 

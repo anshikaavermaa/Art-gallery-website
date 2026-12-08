@@ -20,6 +20,7 @@
     <link rel="stylesheet" href="../css/pages.css" />
   </head>
   <body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
     <div id="pageVeil" class="page-veil" aria-hidden="true"></div>
 
     <header class="subpage-header">
@@ -37,7 +38,7 @@
       </nav>
     </header>
 
-    <main>
+    <main id="main-content">
       <section class="playground-intro">
         <div class="grid-16 playground-intro-grid">
           <div class="playground-intro-title">
@@ -56,17 +57,17 @@
     </main>
 
     <!-- Lightbox Modal -->
-    <div id="lightboxModal" class="lightbox-modal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div id="lightboxModal" class="lightbox-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="lbTitle">
       <div class="lightbox-card">
         <div class="lightbox-media">
           <img id="lbImg" src="" alt="" referrerpolicy="no-referrer" />
         </div>
         <div class="lightbox-info">
-          <button type="button" class="lightbox-close" data-close-lightbox>Close ✕</button>
+          <button type="button" class="lightbox-close" data-close-lightbox aria-label="Close artist details">Close ✕</button>
           <div>
-            <span id="lbKicker" class="t-ui" style="color: rgba(255,255,255,0.6);"></span>
+            <span id="lbKicker" class="t-ui" style="color: rgba(255,255,255,0.78);"></span>
             <h2 id="lbTitle" class="t-display-md" style="margin-top: 10px; color: #ffffff;"></h2>
-            <p id="lbBio" class="t-body" style="margin-top: 16px; color: rgba(255,255,255,0.82);"></p>
+            <p id="lbBio" class="t-body" style="margin-top: 16px; color: rgba(255,255,255,0.88);"></p>
           </div>
           <div style="display: flex; gap: 14px; align-items: center;">
             <button
@@ -83,7 +84,7 @@
       </div>
     </div>
 
-    <nav class="bottom-dock blend-diff" aria-label="Primary Navigation">
+    <nav class="bottom-dock" aria-label="Primary Navigation">
       <div class="dock-brand">
         <span class="t-ui">Vida Heydari Contemporary</span>
         <span class="t-ui label-muted">Koregaon Park, Pune</span>
@@ -98,21 +99,23 @@
           <button type="button" class="link-underline" data-open-contact>Contact</button>
         </div>
       </div>
-      <div class="dock-clock">
-        <span class="t-ui label-muted">Gallery Time</span>
-        <span class="t-ui t-mono" data-pune-clock>PUNE, 12:00</span>
+      <div class="dock-meta-right">
+        <div class="dock-clock">
+          <span class="t-ui label-muted">Gallery Time</span>
+          <span class="t-ui t-mono" data-pune-clock>PUNE, 12:00</span>
+        </div>
+        <div class="dock-inquiry">
+          <span class="t-ui label-muted">For inquiries</span>
+          <button type="button" class="t-ui link-underline" data-open-contact>info@vhc.art</button>
+        </div>
       </div>
-      <div class="dock-inquiry">
-        <span class="t-ui label-muted">For inquiries</span>
-        <button type="button" class="t-ui link-underline" data-open-contact>info@vhc.art</button>
-      </div>
-      <button type="button" class="dock-mobile-trigger" data-open-mobile-menu aria-label="Open menu">Menu</button>
+      <button type="button" class="dock-mobile-trigger" data-open-mobile-menu aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenuOverlay">Menu</button>
     </nav>
 
-    <div id="mobileMenuOverlay" class="mobile-menu-overlay" aria-hidden="true">
+    <div id="mobileMenuOverlay" class="mobile-menu-overlay" role="dialog" aria-modal="true" aria-label="Mobile Navigation Menu" aria-hidden="true">
       <div style="display: flex; justify-content: space-between; align-items: center;">
         <span class="brand-wordmark">VHC Art Gallery</span>
-        <button type="button" class="drawer-close-btn" data-close-mobile-menu>Close ✕</button>
+        <button type="button" class="drawer-close-btn" data-close-mobile-menu aria-label="Close navigation menu">Close ✕</button>
       </div>
       <div class="mobile-nav-list">
         <a href="../index.html">Home</a>
@@ -128,7 +131,7 @@
       </div>
     </div>
 
-    <aside id="contactDrawer" class="contact-drawer" aria-hidden="true" aria-label="Gallery Contact">
+    <aside id="contactDrawer" class="contact-drawer" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Gallery Contact">
       <div class="drawer-topbar">
         <span class="brand-wordmark">Vida Heydari Contemporary</span>
         <button type="button" class="drawer-close-btn" data-close-contact>Close ✕</button>
