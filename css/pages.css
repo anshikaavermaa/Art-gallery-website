@@ -129,6 +129,20 @@
   padding: 56px 0 40px;
 }
 
+.playground-intro-grid {
+  align-items: end;
+}
+
+.playground-intro-title {
+  grid-column: 1 / span 8;
+  min-width: 0;
+}
+
+.playground-intro-copy {
+  grid-column: 10 / span 7;
+  min-width: 0;
+}
+
 .playground-grid {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -142,6 +156,7 @@
   flex-direction: column;
   gap: 12px;
   cursor: pointer;
+  min-width: 0;
 }
 
 .artist-tile.is-featured {
@@ -171,6 +186,7 @@
   justify-content: space-between;
   align-items: baseline;
   gap: 12px;
+  min-width: 0;
 }
 
 .artist-tile-name {
@@ -185,18 +201,20 @@
 }
 
 @media (max-width: 1099.98px) {
+  .playground-intro {
+    padding: 36px 0 28px;
+  }
+  .playground-intro-title,
+  .playground-intro-copy {
+    grid-column: 1 / -1;
+  }
   .playground-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 16px;
   }
   .artist-tile,
   .artist-tile.is-featured {
     grid-column: span 1;
-  }
-}
-
-@media (max-width: 639.98px) {
-  .playground-grid {
-    grid-template-columns: 1fr;
   }
   .artist-tile-meta {
     flex-direction: column;
@@ -205,27 +223,43 @@
   }
 }
 
+@media (max-width: 639.98px) {
+  .playground-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
 /* Kitchen & Lounge Split Hero */
 .kitchen-split {
-  padding: 56px 0 72px;
+  padding: 64px 0 84px;
   align-items: stretch;
 }
 
 .kitchen-copy-col {
-  grid-column: 1 / span 7;
+  grid-column: 1 / span 6;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 28px;
+  gap: 36px;
+  min-width: 0;
+}
+
+.kitchen-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
 }
 
 .kitchen-media-col {
-  grid-column: 9 / span 8;
+  grid-column: 8 / span 9;
 }
 
 .kitchen-media-box {
   height: 100%;
-  min-height: 420px;
+  min-height: 440px;
+  max-height: 580px;
   border-radius: var(--radius-card);
   overflow: hidden;
 }
@@ -236,32 +270,70 @@
   object-fit: cover;
 }
 
+.kitchen-quote-band {
+  padding: 64px 0;
+  border-top: 1px solid var(--border-hairline);
+  align-items: baseline;
+}
+
+.kitchen-quote-label {
+  grid-column: 1 / span 4;
+}
+
+.kitchen-quote-body {
+  grid-column: 6 / span 10;
+}
+
 .menu-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 28px;
-  padding: 48px var(--page-padding) 80px;
+  gap: 44px;
+  padding: 64px var(--page-padding) 96px;
   border-top: 1px solid var(--border-hairline);
 }
 
 .menu-card {
-  padding-top: 18px;
-  border-top: 1px solid var(--border-strong);
+  padding-top: 20px;
+  border-top: 1px solid var(--border-hairline);
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
+}
+
+.kitchen-card-title {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1.2;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
 }
 
 @media (max-width: 1099.98px) {
+  .kitchen-split {
+    padding: 36px 0 48px;
+    gap: 28px;
+  }
   .kitchen-copy-col,
-  .kitchen-media-col {
+  .kitchen-media-col,
+  .kitchen-quote-label,
+  .kitchen-quote-body {
     grid-column: 1 / -1;
   }
+  .kitchen-copy-col {
+    gap: 24px;
+  }
   .kitchen-media-box {
-    min-height: 260px;
+    min-height: 240px;
+    max-height: 360px;
+  }
+  .kitchen-quote-band {
+    padding: 40px 0;
   }
   .menu-grid {
     grid-template-columns: 1fr;
+    gap: 32px;
+    padding: 40px var(--page-padding) 64px;
   }
 }
 
