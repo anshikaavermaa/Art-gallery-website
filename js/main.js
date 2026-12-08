@@ -1,7 +1,8 @@
 /**
  * VHC Art Gallery — Main Vanilla JS Runtime
  * Handles: Page veil, Live Pune IST clock, Contact Drawer, Copy-to-Clipboard,
- * Mobile Navigation, Selected Exhibitions Stack, Artists Grid, Kitchen & Exhibition Detail views.
+ * Mobile Navigation, Selected Exhibitions Stack & Filters, Artists Directory & Lightbox,
+ * About Milestones, and Exhibition Monograph Detail hydration.
  */
 (function (global) {
   "use strict";
@@ -21,11 +22,22 @@
     requestAnimationFrame(function () {
       setTimeout(function () {
         veil.classList.add("is-cleared");
-      }, 80);
+      }, 60);
     });
   }
 
-  /* 2. Live Pune, India Time Clock (IST Asia/Kolkata) */
+  /* 2. Global Image Error Fallback Binding */
+  function initImageFallbacks() {
+    document.querySelectorAll(".media-frame img").forEach(function (img) {
+      if (img.dataset.fallbackBound) return;
+      img.dataset.fallbackBound = "true";
+      img.addEventListener("error", function () {
+        if (img.parentElement) img.parentElement.classList.add("is-broken");
+      });
+    });
+  }
+
+  /* 3. Live Pune, India Time Clock (IST Asia/Kolkata) */
   function initPuneClock() {
     var clockEls = document.querySelectorAll("[data-pune-clock]");
     if (!clockEls.length) return;
@@ -51,7 +63,7 @@
     setInterval(updateClock, 30000);
   }
 
-  /* 3. Contact Drawer + Click-to-Copy */
+  /* 4. Contact Drawer + Click-to-Copy */
   var lastContactTrigger = null;
   var lastMobileTrigger = null;
   var lastLightboxTrigger = null;
@@ -64,7 +76,12 @@
     var closeBtns = drawer.querySelectorAll("[data-close-contact]");
 
     function openDrawer(triggerEl) {
-      if (triggerEl) lastContactTrigger = triggerEl;
+      var fromLightbox = triggerEl && triggerEl.closest && triggerEl.closest("#lightboxModal");
+      if (fromLightbox && lastLightboxTrigger) {
+        lastContactTrigger = lastLightboxTrigger;
+      } else if (triggerEl) {
+        lastContactTrigger = triggerEl;
+      }
       drawer.classList.add("is-open");
       drawer.setAttribute("aria-hidden", "false");
       document.body.classList.add("drawer-open");
@@ -106,15 +123,26 @@
       }
     });
 
-    // Click-to-copy email / phone
+    // Click-to-copy buttons & chips
     var copyBtns = document.querySelectorAll("[data-copy-value]");
     copyBtns.forEach(function (btn) {
       btn.addEventListener("click", function () {
         var val = btn.getAttribute("data-copy-value");
-        var feedback = btn.querySelector(".copy-feedback") || btn.parentElement.querySelector(".copy-feedback");
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(val).catch(function () {});
         }
+        var labelSpan = btn.querySelector("[data-copy-label]");
+        if (labelSpan) {
+          var originalText = labelSpan.textContent;
+          btn.classList.add("is-copied");
+          labelSpan.textContent = "Copied";
+          setTimeout(function () {
+            btn.classList.remove("is-copied");
+            labelSpan.textContent = originalText;
+          }, 1800);
+          return;
+        }
+        var feedback = btn.querySelector(".copy-feedback") || (btn.parentElement && btn.parentElement.querySelector(".copy-feedback"));
         if (feedback) {
           feedback.classList.add("is-shown");
           setTimeout(function () {
@@ -125,7 +153,7 @@
     });
   }
 
-  /* 4. Mobile Menu Overlay */
+  /* 5. Mobile Menu Overlay */
   function closeMobileMenu(restoreFocus) {
     var overlay = document.getElementById("mobileMenuOverlay");
     if (!overlay) return;
@@ -133,8 +161,9 @@
     overlay.classList.remove("is-open");
     overlay.setAttribute("aria-hidden", "true");
     document.body.classList.remove("drawer-open");
-    var openBtn = document.querySelector("[data-open-mobile-menu]");
-    if (openBtn) openBtn.setAttribute("aria-expanded", "false");
+    document.querySelectorAll("[data-open-mobile-menu]").forEach(function (btn) {
+      btn.setAttribute("aria-expanded", "false");
+    });
     if (restoreFocus !== false && wasOpen && lastMobileTrigger && typeof lastMobileTrigger.focus === "function") {
       lastMobileTrigger.focus();
       lastMobileTrigger = null;
@@ -144,27 +173,28 @@
   function initMobileMenu() {
     var overlay = document.getElementById("mobileMenuOverlay");
     if (!overlay) return;
-    var openBtn = document.querySelector("[data-open-mobile-menu]");
+    var openBtns = document.querySelectorAll("[data-open-mobile-menu]");
     var closeBtn = overlay.querySelector("[data-close-mobile-menu]");
 
-    if (openBtn) {
+    openBtns.forEach(function (openBtn) {
       openBtn.addEventListener("click", function () {
         lastMobileTrigger = openBtn;
         overlay.classList.add("is-open");
         overlay.setAttribute("aria-hidden", "false");
-        openBtn.setAttribute("aria-expanded", "true");
+        openBtns.forEach(function (b) { b.setAttribute("aria-expanded", "true"); });
         document.body.classList.add("drawer-open");
         if (closeBtn) {
           setTimeout(function () { closeBtn.focus(); }, 60);
         }
       });
-    }
+    });
+
     if (closeBtn) {
       closeBtn.addEventListener("click", function () { closeMobileMenu(true); });
     }
   }
 
-  /* 5. Scroll Reveal Observer */
+  /* 6. Scroll Reveal Observer */
   function initScrollReveal() {
     var els = document.querySelectorAll("[data-reveal]");
     if (!els.length) return;
@@ -186,23 +216,30 @@
     els.forEach(function (el) { io.observe(el); });
   }
 
-  /* 6. Render Exhibition Archive Stack (Home & Exhibitions page) */
+  /* 7. Render Exhibition Archive Stack (Home & Exhibitions page) */
   function renderExhibitionStack(containerId, limit) {
     var container = document.getElementById(containerId);
     if (!container || !global.VHC_DATA) return;
 
-    var list = global.VHC_DATA.exhibitions;
-    if (limit && limit > 0) {
-      list = list.slice(0, limit);
-    }
+    var allItems = global.VHC_DATA.exhibitions;
 
     function draw(filter) {
-      var filtered = filter && filter !== "all"
-        ? list.filter(function (ex) { return ex.filterGroup === filter; })
-        : list;
+      var matching = filter && filter !== "all"
+        ? allItems.filter(function (ex) { return ex.filterGroup === filter; })
+        : allItems;
+
+      var visible = limit && limit > 0 ? matching.slice(0, limit) : matching;
 
       container.innerHTML = "";
-      filtered.forEach(function (ex) {
+      if (!visible.length) {
+        var emptyEl = document.createElement("div");
+        emptyEl.className = "exhibition-empty";
+        emptyEl.textContent = "No exhibitions match this filter category.";
+        container.appendChild(emptyEl);
+        return;
+      }
+
+      visible.forEach(function (ex) {
         var row = document.createElement("a");
         row.className = "exhibition-row";
         row.href = getPrefix() + "pages/exhibition-detail.html?slug=" + encodeURIComponent(ex.slug);
@@ -225,7 +262,7 @@
           "</div>" +
           '<div class="ex-col-thumb">' +
             '<div class="ex-thumb-box media-frame">' +
-              '<img src="' + assetUrl(ex.image) + '" alt="' + ex.title + ' at VHC Pune" loading="lazy" referrerpolicy="no-referrer" />' +
+              '<img src="' + assetUrl(ex.image) + '" alt="' + ex.title + ' — ' + ex.artists + ' at VHC Pune" loading="lazy" />' +
               '<div class="media-fallback"><span class="t-ui">' + ex.title + "</span></div>" +
             "</div>" +
           "</div>" +
@@ -264,7 +301,7 @@
     });
   }
 
-  /* 7. Artists Playground Grid & Lightbox Modal */
+  /* 8. Artists Directory Grid & Uncropped Portrait Lightbox Modal */
   function closeLightbox(restoreFocus) {
     var modal = document.getElementById("lightboxModal");
     if (!modal) return;
@@ -284,20 +321,24 @@
     if (!grid || !global.VHC_DATA) return;
 
     var artists = global.VHC_DATA.artists;
-    artists.forEach(function (artist) {
+    artists.forEach(function (artist, i) {
+      var num = String(i + 1).padStart(2, "0");
       var tile = document.createElement("article");
-      tile.className = "artist-tile" + (artist.featured ? " is-featured" : "");
+      tile.className = "artist-tile";
       tile.setAttribute("tabindex", "0");
       tile.setAttribute("role", "button");
-      tile.setAttribute("aria-label", "View profile for " + artist.name);
+      tile.setAttribute("aria-label", "View artist profile for " + artist.name);
 
       tile.innerHTML =
         '<div class="artist-tile-media media-frame">' +
-          '<img src="' + assetUrl(artist.image) + '" alt="Artwork by ' + artist.name + '" loading="lazy" referrerpolicy="no-referrer" />' +
+          '<img src="' + assetUrl(artist.image) + '" alt="Portrait of ' + artist.name + ', represented artist at Vida Heydari Contemporary" style="--focal-pos: ' + (artist.focal || "center 16%") + ';" loading="lazy" />' +
           '<div class="media-fallback"><span class="t-display-md">' + artist.name + "</span></div>" +
         "</div>" +
         '<div class="artist-tile-meta">' +
-          '<h2 class="artist-tile-name">' + artist.name + "</h2>" +
+          '<div class="artist-tile-top">' +
+            '<h2 class="artist-tile-name">' + artist.name + "</h2>" +
+            '<span class="artist-tile-index t-mono t-ui">' + num + "</span>" +
+          "</div>" +
           '<span class="t-ui t-ui-muted">' + artist.origin + " · " + artist.medium + "</span>" +
         "</div>";
 
@@ -311,11 +352,33 @@
       function openArtistModal() {
         if (!modal) return;
         lastLightboxTrigger = tile;
-        document.getElementById("lbImg").src = assetUrl(artist.image);
-        document.getElementById("lbImg").alt = "Artwork by " + artist.name;
+        var lbImg = document.getElementById("lbImg");
+        if (lbImg) {
+          lbImg.src = assetUrl(artist.image);
+          lbImg.alt = "Portrait of " + artist.name;
+          if (lbImg.parentElement) lbImg.parentElement.classList.remove("is-broken");
+        }
         document.getElementById("lbKicker").textContent = artist.origin + " · " + artist.medium;
         document.getElementById("lbTitle").textContent = artist.name;
         document.getElementById("lbBio").textContent = artist.bio;
+
+        var lbExLink = document.getElementById("lbExhibitionLink");
+        if (lbExLink) {
+          if (artist.exhibitionSlug) {
+            lbExLink.href = getPrefix() + "pages/exhibition-detail.html?slug=" + encodeURIComponent(artist.exhibitionSlug);
+            lbExLink.textContent = artist.exhibitionTitle + " →";
+            lbExLink.style.display = "inline-flex";
+          } else if (artist.vhcUrl) {
+            lbExLink.href = artist.vhcUrl;
+            lbExLink.target = "_blank";
+            lbExLink.rel = "noopener noreferrer";
+            lbExLink.textContent = "Official VHC Dossier ↗";
+            lbExLink.style.display = "inline-flex";
+          } else {
+            lbExLink.style.display = "none";
+          }
+        }
+
         modal.classList.add("is-open");
         modal.setAttribute("aria-hidden", "false");
         document.body.classList.add("drawer-open");
@@ -347,7 +410,7 @@
     }
   }
 
-  /* 8. Exhibition Monograph Detail Hydration */
+  /* 9. Exhibition Monograph Detail Hydration */
   function initExhibitionDetail() {
     var root = document.getElementById("exhibitionDetailRoot");
     if (!root || !global.VHC_DATA) return;
@@ -369,8 +432,9 @@
     document.getElementById("detailDates").textContent = ex.dates;
     document.getElementById("detailVenue").textContent = ex.venue;
     document.getElementById("detailCategory").textContent = ex.category;
-    document.getElementById("detailImg").src = assetUrl(ex.image);
-    document.getElementById("detailImg").alt = ex.title + " — " + ex.artists;
+    var detailImg = document.getElementById("detailImg");
+    detailImg.src = assetUrl(ex.image);
+    detailImg.alt = ex.title + " — " + ex.artists;
 
     var swatchesEl = document.getElementById("detailSwatches");
     swatchesEl.innerHTML = ex.colors
@@ -392,7 +456,7 @@
     nextLink.textContent = nextEx.title + " →";
   }
 
-  /* 9. About Page Honors Table */
+  /* 10. About Page Art Fairs & Milestones Table */
   function initAboutHighlights() {
     var table = document.getElementById("aboutHighlightsTable");
     if (!table || !global.VHC_DATA) return;
@@ -410,6 +474,7 @@
   /* Boot */
   document.addEventListener("DOMContentLoaded", function () {
     initPageVeil();
+    initImageFallbacks();
     initPuneClock();
     initContactDrawer();
     initMobileMenu();

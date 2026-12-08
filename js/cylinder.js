@@ -46,7 +46,6 @@
       img.src = ex.image;
       img.alt = ex.title + " — " + ex.artists + " at VHC Pune";
       img.loading = idx < 4 ? "eager" : "lazy";
-      img.referrerPolicy = "no-referrer";
       img.addEventListener("error", function () {
         slide.classList.add("is-broken");
       });

@@ -52,11 +52,11 @@
 }
 
 .brand-logo-img {
-  width: 32px;
-  height: 18px;
+  width: 34px;
+  height: 22px;
   object-fit: cover;
   border-radius: 2px;
-  filter: contrast(1.05);
+  border: 1px solid rgba(24, 24, 24, 0.14);
 }
 
 /* Full-Width Horizontal 3D Cylinder Stage */
@@ -411,11 +411,18 @@
   border-color: var(--ink-primary);
 }
 
-/* Exhibition Stack Rows (Explicit non-overlapping tracks on laptop & desktop) */
 .exhibition-stack {
   display: flex;
   flex-direction: column;
   padding-inline: var(--page-padding);
+}
+
+.exhibition-empty {
+  padding: 56px 0;
+  border-top: 1px solid var(--border-hairline);
+  border-bottom: 1px solid var(--border-hairline);
+  color: var(--ink-muted);
+  font-size: 15px;
 }
 
 .exhibition-row {
@@ -825,9 +832,57 @@
 .drawer-block {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
   padding-top: 14px;
   border-top: 1px solid var(--border-hairline);
+}
+
+.contact-action-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+}
+
+.contact-primary-link {
+  font-family: var(--font-display);
+  font-size: clamp(20px, 1.95vw, 27px);
+  line-height: 1.25;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  transition: color 180ms ease;
+}
+
+.contact-primary-link:hover {
+  color: var(--accent-vermilion);
+}
+
+.copy-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-muted);
+  min-height: 32px;
+  transition: color 180ms ease, border-color 180ms ease, background-color 180ms ease;
+}
+
+.copy-chip:hover {
+  color: var(--ink-primary);
+  border-color: var(--ink-primary);
+}
+
+.copy-chip.is-copied {
+  background-color: var(--ink-primary);
+  color: #ffffff;
+  border-color: var(--ink-primary);
 }
 
 .copy-trigger {
@@ -929,16 +984,18 @@
   min-height: 44px;
   display: flex;
   align-items: center;
+  justify-content: space-between;
   border-bottom: 1px solid var(--border-hairline);
   transition: color 180ms ease;
 }
 
+.mobile-nav-list a.is-active,
 .mobile-nav-list a:hover,
 .mobile-nav-list button:hover {
   color: var(--accent-vermilion);
 }
 
-/* Lightbox Modal for Artist / Exhibition Quick View */
+/* Lightbox Modal for Artist Quick View (Uncropped Portrait Frame) */
 .lightbox-modal {
   position: fixed;
   inset: 0;
@@ -960,25 +1017,32 @@
 }
 
 .lightbox-card {
-  width: min(1040px, 100%);
+  width: min(1020px, 100%);
   max-height: 90vh;
   background-color: #141414;
   border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: var(--radius-card);
   overflow-y: auto;
   display: grid;
-  grid-template-columns: 1.3fr 1fr;
+  grid-template-columns: 1.05fr 1fr;
 }
 
 .lightbox-media {
-  background-color: #0d0d0d;
-  min-height: 360px;
+  background-color: #0e0e0e;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  min-height: 420px;
+  max-height: 80vh;
 }
 
 .lightbox-media img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  max-height: 74vh;
+  object-fit: contain;
+  border-radius: 4px;
 }
 
 .lightbox-info {
@@ -987,6 +1051,13 @@
   flex-direction: column;
   justify-content: space-between;
   gap: 24px;
+}
+
+.lightbox-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
 }
 
 .lightbox-close {
@@ -1004,18 +1075,28 @@
 }
 
 @media (max-width: 899.98px) {
+  .lightbox-modal {
+    padding: 14px;
+  }
   .lightbox-card {
     grid-template-columns: 1fr;
   }
   .lightbox-media {
-    min-height: 240px;
-    max-height: 44vh;
+    min-height: 260px;
+    max-height: 46vh;
+    padding: 14px;
+  }
+  .lightbox-media img {
+    max-height: 42vh;
+  }
+  .lightbox-info {
+    padding: 22px 20px;
   }
 }
 
-/* Site Footer (Clean above dock) */
+/* Site Footer (Clean above persistent dock) */
 .site-footer {
-  padding: 48px 0 36px;
+  padding: 48px 0 40px;
   border-top: 1px solid var(--border-hairline);
 }
 
@@ -1025,6 +1106,9 @@
 .footer-col-4 { grid-column: 14 / span 3; text-align: right; }
 
 @media (max-width: 1099.98px) {
+  .site-footer {
+    padding: 36px 0 32px;
+  }
   .footer-col-1,
   .footer-col-2,
   .footer-col-3,

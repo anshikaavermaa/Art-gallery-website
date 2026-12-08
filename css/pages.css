@@ -1,15 +1,15 @@
 /* ==========================================================================
    VHC Art Gallery — Inner Page Layouts
-   - Top Subpage Header
-   - About Page (huyml.co/about editorial layout)
-   - Artists / Playground Kinetic Grid (huyml.co/playground layout)
+   - Top Subpage Header (with Mobile Menu Trigger)
+   - About Page (Editorial Statement + Milestones)
+   - Artists Directory Grid (Uncropped Portrait Cards)
    - Exhibitions Full Index
    - Kitchen & Lounge Showcase
    - Exhibition Monograph Detail View
    ========================================================================== */
 
 .subpage-header {
-  padding: 24px var(--page-padding) 20px;
+  padding: 20px var(--page-padding) 18px;
   border-bottom: 1px solid var(--border-hairline);
   display: flex;
   align-items: center;
@@ -36,13 +36,31 @@
   align-items: center;
 }
 
+.subpage-mobile-btn {
+  display: none;
+}
+
 @media (max-width: 899.98px) {
   .subpage-nav {
     display: none;
   }
+  .subpage-mobile-btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 14px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    min-height: 44px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
 }
 
-/* About Page Monumental Hero (huyml.co/about inspired) */
+/* About Page Monumental Hero */
 .about-hero {
   padding: 64px 0 72px;
   border-bottom: 1px solid var(--border-hairline);
@@ -96,7 +114,7 @@
   min-width: 0;
 }
 
-/* Tabular Honors / Fairs List (huyml.co/about Awards & Talks) */
+/* Tabular Honors / Fairs List */
 .tabular-list {
   display: flex;
   flex-direction: column;
@@ -117,6 +135,12 @@
 }
 
 @media (max-width: 1099.98px) {
+  .about-hero {
+    padding: 40px 0 48px;
+  }
+  .about-two-col {
+    padding: 48px 0;
+  }
   .about-statement-col,
   .about-aside-col,
   .about-col-label,
@@ -131,9 +155,9 @@
   }
 }
 
-/* Artists / Visual Playground Bento Grid (huyml.co/playground inspired) */
+/* Artists Directory Grid — Museum-Grade Unstretched Portrait Cards */
 .playground-intro {
-  padding: 56px 0 40px;
+  padding: 56px 0 44px;
 }
 
 .playground-intro-grid {
@@ -152,59 +176,79 @@
 
 .playground-grid {
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 24px;
-  padding: 0 var(--page-padding) 80px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 44px 28px;
+  padding: 0 var(--page-padding) 88px;
 }
 
 .artist-tile {
-  grid-column: span 4;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 14px;
   cursor: pointer;
   min-width: 0;
+  text-align: left;
+  transition: transform 280ms var(--ease-expo);
 }
 
-.artist-tile.is-featured {
-  grid-column: span 6;
+.artist-tile:focus-visible {
+  outline: 2px solid var(--accent-vermilion);
+  outline-offset: 6px;
 }
 
 .artist-tile-media {
-  aspect-ratio: 4 / 3;
+  position: relative;
+  aspect-ratio: 4 / 5;
   border-radius: var(--radius-card);
   overflow: hidden;
   background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
 }
 
 .artist-tile-media img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 520ms var(--ease-expo);
+  object-position: var(--focal-pos, center 16%);
+  transition: transform 560ms var(--ease-expo);
 }
 
-.artist-tile:hover .artist-tile-media img {
-  transform: scale(1.04);
+.artist-tile:hover .artist-tile-media img,
+.artist-tile:focus-visible .artist-tile-media img {
+  transform: scale(1.03);
 }
 
 .artist-tile-meta {
   display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 2px;
+  min-width: 0;
+}
+
+.artist-tile-top {
+  display: flex;
   justify-content: space-between;
   align-items: baseline;
   gap: 12px;
-  min-width: 0;
 }
 
 .artist-tile-name {
   font-family: var(--font-display);
-  font-size: 22px;
+  font-size: clamp(20px, 1.7vw, 25px);
+  font-weight: 400;
+  line-height: 1.15;
   text-transform: uppercase;
   transition: color 180ms ease;
 }
 
 .artist-tile:hover .artist-tile-name {
   color: var(--accent-vermilion);
+}
+
+.artist-tile-index {
+  color: var(--ink-subtle);
+  flex-shrink: 0;
 }
 
 @media (max-width: 1099.98px) {
@@ -217,23 +261,15 @@
   }
   .playground-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px 16px;
-  }
-  .artist-tile,
-  .artist-tile.is-featured {
-    grid-column: span 1;
-  }
-  .artist-tile-meta {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 4px;
+    gap: 32px 18px;
+    padding-bottom: 64px;
   }
 }
 
 @media (max-width: 639.98px) {
   .playground-grid {
     grid-template-columns: 1fr;
-    gap: 24px;
+    gap: 32px;
   }
 }
 

@@ -41,7 +41,6 @@
               src="./assets/images/vhc-logo.jpg"
               alt="VHC Logo"
               class="brand-logo-img"
-              referrerpolicy="no-referrer"
             />
             <span>VHC Art Gallery</span>
           </a>
@@ -246,8 +245,11 @@
             <p class="t-ui">Inquiries &amp; Social</p>
             <p class="t-ui t-ui-muted" style="margin-top: 6px;">
               <a href="mailto:info@vhc.art" class="link-underline">info@vhc.art</a> ·
+              <a href="tel:+918530860888" class="link-underline">(+91) 853 086 0888</a>
+            </p>
+            <p class="t-ui t-ui-muted" style="margin-top: 6px;">
               <a
-                href="https://www.instagram.com/vhc.art"
+                href="https://www.instagram.com/vhc.art/"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="link-underline"
@@ -256,12 +258,21 @@
               </a>
               ·
               <a
-                href="https://www.instagram.com/vhc.kitchen"
+                href="https://www.instagram.com/vhc.kitchen/"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="link-underline"
               >
                 @vhc.kitchen
+              </a>
+              ·
+              <a
+                href="https://www.artsy.net/partner/vida-heydari-contemporary"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="link-underline"
+              >
+                Artsy
               </a>
             </p>
           </div>
@@ -336,7 +347,7 @@
         </button>
       </div>
       <div class="mobile-nav-list">
-        <a href="./index.html">Home</a>
+        <a href="./index.html" class="is-active" aria-current="page">Home</a>
         <a href="./pages/exhibitions.html">Exhibitions</a>
         <a href="./pages/artists.html">Artists</a>
         <a href="./pages/about.html">About</a>
@@ -384,19 +395,32 @@
 
         <div class="drawer-links-col">
           <div class="drawer-block">
-            <span class="t-ui t-ui-muted">Drop us a line (Click to copy)</span>
-            <button type="button" class="copy-trigger" data-copy-value="info@vhc.art">
-              <span>info@vhc.art</span>
-              <span class="copy-feedback">Copied</span>
-            </button>
+            <span class="t-ui t-ui-muted">Drop us a line</span>
+            <div class="contact-action-row">
+              <a href="mailto:info@vhc.art" class="contact-primary-link link-underline">info@vhc.art</a>
+              <button type="button" class="copy-chip" data-copy-value="info@vhc.art" aria-label="Copy email address">
+                <span data-copy-label>Copy</span>
+              </button>
+            </div>
           </div>
 
           <div class="drawer-block">
-            <span class="t-ui t-ui-muted">Gallery Desk (Click to copy)</span>
-            <button type="button" class="copy-trigger" data-copy-value="+918530860888">
-              <span>(+91) 853 086 0888</span>
-              <span class="copy-feedback">Copied</span>
-            </button>
+            <span class="t-ui t-ui-muted">Gallery Desk &amp; WhatsApp</span>
+            <div class="contact-action-row">
+              <a href="tel:+918530860888" class="contact-primary-link link-underline">(+91) 853 086 0888</a>
+              <button type="button" class="copy-chip" data-copy-value="+918530860888" aria-label="Copy phone number">
+                <span data-copy-label>Copy</span>
+              </button>
+            </div>
+            <a
+              href="https://wa.me/918530860888"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="t-ui link-underline"
+              style="width: fit-content;"
+            >
+              WhatsApp Gallery Desk ↗
+            </a>
           </div>
 
           <div class="drawer-block">
@@ -405,25 +429,43 @@
           </div>
 
           <div class="drawer-block">
-            <span class="t-ui t-ui-muted">Gallery &amp; Kitchen Social</span>
+            <span class="t-ui t-ui-muted">Platforms &amp; Social</span>
             <div style="display: flex; flex-direction: column; gap: 6px;">
               <a
-                href="https://www.instagram.com/vhc.art"
+                href="https://www.instagram.com/vhc.art/"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="t-display-md link-underline"
-                style="font-size: 22px; width: fit-content;"
+                style="font-size: 21px; width: fit-content;"
               >
                 Instagram @vhc.art ↗
               </a>
               <a
-                href="https://www.instagram.com/vhc.kitchen"
+                href="https://www.instagram.com/vhc.kitchen/"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="t-display-md link-underline"
-                style="font-size: 22px; width: fit-content;"
+                style="font-size: 21px; width: fit-content;"
               >
                 VHC Kitchen @vhc.kitchen ↗
+              </a>
+              <a
+                href="https://www.artsy.net/partner/vida-heydari-contemporary"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="t-ui link-underline"
+                style="width: fit-content; margin-top: 4px;"
+              >
+                Artsy Partner Profile ↗
+              </a>
+              <a
+                href="https://www.artnet.com/galleries/vidaheydaricontemporary/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="t-ui link-underline"
+                style="width: fit-content;"
+              >
+                Artnet Gallery Profile ↗
               </a>
             </div>
           </div>
